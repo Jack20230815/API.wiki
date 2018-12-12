@@ -203,3 +203,97 @@ data: [
 ```
 # 币币交易
 ####  POST /order/batchCancel 按委单ID批量撤单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| ids       | true      | array[number] |   | 单次不超过50个委单id    |
+
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+#### POST /order/batchCancelOpenOrders 按条件批量撤单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol | false | string | 交易对symbol |
+| type   | false | string | BUY:买单 SELL：卖单 |
+
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+
+#### GET /order/matchResults 查询用户当前成交、历史成交
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol     |   false  | string | 交易对symbol   |
+| type       | false    | string | BUY:买单 SELL：卖单 |
+| startTime |  false    | string | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| endTime   | true      | string | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss | 
+
+* 响应数据：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id        | true  | string | 委单ID |
+| userId    | true   | string  | 用户ID |
+| tradeId  | true | string | 交易对ID |
+| buyCoinId | true | string | 买方币种ID |
+| sellCoinId | true  | string | 卖方币种ID |
+| status | true | string |  状态 （NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type | true | string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType | true | string | LIMIT:限价单 MARKET:市价单 |
+| price | true | string | 委托单价 |
+| count | true | string | 委托数量 |
+| amount | true | string | 委托总额 |
+| leftCount | true | string | 剩余数量 |
+| completeCount | true | string | 已完成数量 |
+| source | true | string | 来源 |
+| createTime | true | string | 创建时间 |
+| version | true | string | 版本号（乐观锁标识） |
+| symbol  | true | string | 交易对symbol  |
+| completePrice |  true | string | 已完成均价 |
+| completeAmount | true | string | 已完成总额 |
+
+* 响应json：
+```
+"data":  [{
+	"id": 委单ID,
+	"userId": 用户ID,
+	"tradeId": 交易对ID,
+	"buyCoinId": 买方币种ID,
+	"sellCoinId": 卖方币种ID,
+	"status": 状态,
+	"type": 委单交易类型,
+	"matchType": 委单类型,
+	"price": 委托单价,
+	"count": 委托数量,
+	"amount": 委托总额,
+	"leftCount": 剩余数量,
+	"completeCount": 已完成数量,
+	"source": 来源,
+	"createTime": 创建时间,
+	"version": 版本号,
+	"tradeName": "BTC/FBT",
+	"typeName": "买单",
+	"completePrice": 已完成均价,
+	"completeAmount": 已完成总额
+	}]
+```
+#### GET /order/openOrders 查询用户当前未成交订单 
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol | false | string  | 交易对symbol |
+| type   | true  | string  | BUY:买单 SELL：卖单 |
+
+* 响应参数：
+
