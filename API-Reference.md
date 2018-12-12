@@ -11,7 +11,7 @@
 # 接口列表
 | 所属模块 | 请求地址                     | http访问类型 | 描述                           | 是否需要验签 |
 |------------|------------------------------|--------------|--------------------------------|--------------|
-| 市场行情 | <a hraf="#get-marketkline-获得指定交易对的k线数据">/market/kline</a> | GET          | 获得指定交易对的K线数据        | N            |
+| 市场行情 | [/market/kline](https://github.com/bizuyun/API/wiki/API-Reference#get-marketkline-%E8%8E%B7%E5%BE%97%E6%8C%87%E5%AE%9A%E4%BA%A4%E6%98%93%E5%AF%B9%E7%9A%84k%E7%BA%BF%E6%95%B0%E6%8D%AE) | GET          | 获得指定交易对的K线数据        | N            |
 | 市场行情 | <a hraf="">/market/tickers</a>              | GET          | 获得全部交易对的信息           | N            |
 | 市场行情 | <a hraf="">/market/ticker</a>               | GET          | 获得指定交易对的信息           | N            |
 | 市场行情 | <a hraf="">/market/trade</a>                | GET          | 获得指定交易对的历史成交数据   | N            |
