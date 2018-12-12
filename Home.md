@@ -8,4 +8,4 @@ Welcome to the API wiki!
 
 <a href="https://github.com/bizuyun/API/wiki/%E8%AF%B7%E6%B1%82%E8%AF%B4%E6%98%8E">请求说明</a>
 
-<a href="">API Reference</a>
+<a href="https://github.com/bizuyun/API/wiki/API-Reference">API Reference</a>
