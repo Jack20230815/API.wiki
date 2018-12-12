@@ -11,26 +11,26 @@
 # 接口列表
 | 所属模块 | 请求地址                     | http访问类型 | 描述                           | 是否需要验签 |
 |------------|------------------------------|--------------|--------------------------------|--------------|
-| 市场行情 | [/market/kline](#get-marketkline-%E8%8E%B7%E5%BE%97%E6%8C%87%E5%AE%9A%E4%BA%A4%E6%98%93%E5%AF%B9%E7%9A%84k%E7%BA%BF%E6%95%B0%E6%8D%AE) | GET          | 获得指定交易对的K线数据        | N            |
-| 市场行情 | <a hraf="#get-markettickers-获得全部交易对的信息">/market/tickers</a>              | GET          | 获得全部交易对的信息           | N            |
-| 市场行情 | <a hraf="">/market/ticker</a>               | GET          | 获得指定交易对的信息           | N            |
-| 市场行情 | <a hraf="">/market/trade</a>                | GET          | 获得指定交易对的历史成交数据   | N            |
-| 市场行情 | <a hraf="">/market/depth </a>               | GET          | 获得指定交易对深度数据         | N            |
-| 市场行情 | <a hraf="">/market/tradeInfo</a>            | GET          | 获得全部交易对计价单位和小数位 | N            |
-| 币币交易 | <a hraf="">/order/batchCancel</a>           | POST         | 按委单ID批量撤单               | Y            |
-| 币币交易 | <a hraf="">/order/batchCancelOpenOrders</a> | POST         | 按条件批量撤单                 | Y            |
-| 币币交易 | <a hraf="">/order/matchResults</a>          | GET          | 查询用户当前成交、历史成交     | Y            |
-| 币币交易 | <a hraf="">/order/openOrders</a>            | GET          | 查询用户当前未成交订单         | Y            |
-| 币币交易 | <a hraf="">/order/cancelEntrust</a>         | POST         | 按order-id撤销一个订单         | Y            |
-| 币币交易 | <a hraf="">/order/saveEntrust</a>           | POST         | 下单                           | Y            |
-| 币币交易 | <a hraf="">/order/queryMyEntrust</a>        | GET          | 查询我得委单                   | Y            |
-| 币币交易 | <a hraf="">/order/queryMyHisEntrust</a>     | GET          | 查询我的历史订单               | Y            |
-| 币币交易 | <a hraf="">/order/queryMyEntrustOrder</a>   | GET          | 委单成交明细                  | Y            |
-| 冲提币   | <a hraf="">/dw/addWithdraw</a>             | POST         | 新增申请提币                  | Y            |
-| 冲提币   | <a hraf="">/dw/cancelWithdraw</a>           | POST         | 撤销提币                      | Y            |
-| 冲提币   | <a hraf="">/dw/queryWithdrawRecording</a>   | GET          | 查询用户充提记录              | Y            |
-| 用户资产 | <a hraf="">/personal/getUserFinanceList</a> | GET          | 用户资产查询                  | N            |
-| 币种信息 | <a hraf="">/coin/enabled</a>                | GET          | 获取币种信息列表              | N            |
+| 市场行情 | [/market/kline](#get-marketkline-%E8%8E%B7%E5%BE%97%E6%8C%87%E5%AE%9A%E4%BA%A4%E6%98%93%E5%AF%B9%E7%9A%84k%E7%BA%BF%E6%95%B0%E6%8D%AE) | GET| 获得指定交易对的K线数据| N |
+| 市场行情 | [/market/tickers](#get-markettickers-获得全部交易对的信息)| GET| 获得全部交易对的信息| N|
+| 市场行情 | /market/ticker| GET| 获得指定交易对的信息 | N  |
+| 市场行情 | /market/trade| GET | 获得指定交易对的历史成交数据 | N |
+| 市场行情 | /market/depth| GET| 获得指定交易对深度数据 | N |
+| 市场行情 | /market/tradeInfo| GET| 获得全部交易对计价单位和小数位 | N |
+| 币币交易 | /order/batchCancel| POST | 按委单ID批量撤单| Y |
+| 币币交易 | /order/batchCancelOpenOrders | POST | 按条件批量撤单 | Y  |
+| 币币交易 | /order/matchResults| GET  | 查询用户当前成交、历史成交 | Y  |
+| 币币交易 | /order/openOrders  | GET | 查询用户当前未成交订单 | Y |
+| 币币交易 | /order/cancelEntrust| POST | 按order-id撤销一个订单| Y  |
+| 币币交易 | /order/saveEntrust | POST | 下单| Y |
+| 币币交易 | /order/queryMyEntrust| GET| 查询我得委单 | Y |
+| 币币交易 | /order/queryMyHisEntrust| GET  | 查询我的历史订单 | Y |
+| 币币交易 | /order/queryMyEntrustOrder| GET | 委单成交明细 | Y |
+| 冲提币   | /dw/addWithdraw | POST | 新增申请提币 | Y  |
+| 冲提币   | /dw/cancelWithdraw  | POST | 撤销提币   | Y |
+| 冲提币   | /dw/queryWithdrawRecording | GET | 查询用户充提记录 | Y   |
+| 用户资产 | /personal/getUserFinanceList | GET | 用户资产查询  | N  |
+| 币种信息 | /coin/enabled | GET | 获取币种信息列表  | N |
 ## 市场行情
 #### GET /market/kline 获得指定交易对的K线数据
 * 请求参数：
@@ -64,6 +64,7 @@ data: [
 | chg        | true     | number   |  涨跌       |
 | vol24hour  | true     | number   | 24小时成交量 |
 
+* 响应json:
 ```
 data: [
     {
@@ -78,3 +79,127 @@ data: [
       "vol24hour": 24小时成交量
     }]
 ```
+#### GET  /market/ticker 获得指定交易对的信息
+* 请求数据：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|  symbol   | true     |   string  |        |    交易对名称(BTC_USDT,ETH_USDT)     |
+
+* 响应数据：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| tradeName  | true     | string   |  交易对名称 |
+| buy        | true     | number   |  买一价格   |
+| sell       | true     | number   |  卖一价格   |
+| high       | true     | number   |  最高价     |
+| low        | true     | number   |  最低价     |
+| last       | true     | number   |  最新价     |
+| open       | true     | number   |  开盘价     |
+| chg        | true     | number   |  涨跌       |
+| vol24hour  | true     | number   | 24小时成交量 |
+
+* 响应json:
+```
+data: [
+    {
+      "tradeName": "交易对名称",
+      "buy": 买一价格,
+      "sell": 卖一价格,
+      "high": 最高价,
+      "low": 最低价,
+      "last": 最新价,
+      "open": 开盘价,
+      "chg": 涨跌,
+      "vol24hour": 24小时成交量
+    }]
+```
+#### GET /market/trade 获得指定交易对的历史成交数据
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|------------|----------|----------|--------|-------------------------------------|
+|  symbol   | true     |   string  |        |    交易对名称(BTC_USDT,ETH_USDT)     |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+|  price    | true     | number    | 成交价格   |
+|  amount   | true     | number    | 成交数量   |
+|  direction| true     | string    | 成交方向(BUY,SELL) |
+|  time     | true     | number    | 时间戳 |
+
+* 响应json:
+```
+"data": [
+    {
+      "price": 成交价格,
+      "amount": 成交数量,
+      "direction": 成交方向,
+      "time": 时间戳
+    }]
+```
+#### GET  /market/depth 获得指定交易对深度数据
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+|    symbol  | true     |   string  |      | 交易对标识(BTC_USDT,ETH_USDT...)                                 |
+|  step      | true     |   string  |      | 深度档数(STEP0=0-99,STEP1=0-19,STEP2=20-39,STEP3=40-59,STEP4=60-79,STEP5=80-99) |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| buy       |  true    |array[object] | 买-深度数据集合 |
+| price     |  true    | number    |    价格    |
+| amount    |  true    | number    |    数量    | 
+| sell      |  true    | array[object] | 卖深度数据集合 |
+| price     |  true    | number    | 价格       |
+| amount    |  true    | number    | 数量       |
+
+* 响应json:
+```
+"data": {
+    "buy": [
+      {
+        "price": 价格,
+        "amount": 数量
+      }
+    ],
+    "sell": [
+      {
+        "price": 价格,
+        "amount": 数量
+      }
+    ]
+```
+#### GET  /market/tradeInfo 获得全部交易对计价单位和小数位
+* 无请求参数
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| symbol         | true | string | 交易对名称 |
+| baseCurrency   | true | string | 基础币种 |
+| quoteCurrency  | true | string | 计价币种 |
+| pricePrecision | true | number | 价格小数位 |
+| countPrescision | true| number | 数量小数位 |
+
+* 响应json:
+
+```
+"data": [
+    {
+      "symbol": "交易对名称(btc_usdt)",
+      "baseCurrency": "基础币种(btc)",
+      "quoteCurrency": "计价币种(usdt)",
+      "pricePrecision": 价格小数位,
+      "countPrescision": 数量小数位
+    }
+  ]
+```
+# 币币交易
+####  POST /order/batchCancel 按委单ID批量撤单
