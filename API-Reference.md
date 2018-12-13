@@ -297,3 +297,329 @@ status: success
 
 * 响应参数：
 
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     |  string  | 委单ID |
+| userId     | true     |  string  | 用户ID |
+| tradeId    | true     |  string  | 交易对ID |
+| buyCoinId  | true     |  string  | 买方币种ID |
+| sellCoinId | true     |  string  | 卖方币种ID |
+| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      | true     |  string  | 委单单价 |
+| count      | true     |  string  | 委单数量 |
+| amount     | true     |  string  | 委单总价 |
+| leftCount  | true     |  string  | 剩余数量 |
+| completeCount |  true |  string  | 完成数量 |
+| completePrice |  true |  string  | 已成交均价 |
+| completeAmount|  true |  string  | 成交总额 |
+| source     | true     |  string  | 来源  |
+| createTime | true     |  string  | 创建时间 |
+| fees       | true     |  string  | 手续费   |
+| version    | true     |  string  | 版本 |
+| symbol     | true     |  string  | 交易对symbol |
+
+* 响应json:
+```
+data:  [{
+	"id": 委单ID,
+	"userId": 用户ID,
+	"tradeId": 交易对ID,
+	"buyCoinId": 买方币种ID,
+	"sellCoinId": 卖方币种ID,
+	"status": 状态,
+	"type": 交易类型,
+	"matchType": 委单类型,
+	"price": 委单单价,
+	"count": 委单数量,
+	"amount": 委单总价,
+	"leftCount": 剩余数量,
+	"completeCount": 完成数量,
+	"source": 来源,
+	"createTime": 创建时间,
+	"version": 版本,
+	"completePrice": 已成交均价,
+	"completeAmount": 成交总额,
+        "fees":手续费,
+        "symbol":交易对symbol
+}]
+```
+####  POST /order/cancelEntrust 按order-id撤销一个订单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| id         |   true   |  string  |        | 委单ID |
+
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+
+#### POST /order/saveEntrust 下单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| count      | true      | number  |        |   委托数量 |
+| matchType  | true      | string  |        | LIMIT:限价单 MARKET:市价单 |
+| payPwd     | true      | string  |        | 交易密码 |
+| price      | false     | number  |        | 委托价格（市价单可为空） |
+| source     | false     | string  |        | 来源 API |
+| symbol     | true      | string  |        | 交易对symbol |
+| type       | true      | string  |        | BUY:买单 SELL：卖单 |
+
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+
+#### GET /order/queryMyEntrust 查询我的委单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol     | false    | string   |        | 交易对symbol |
+| matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
+| type       | false    | string   |        |BUY:买单 SELL：卖单 |
+| startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| currentPage| false    | number   |   1    | 当前页数 |
+| pageSize   | false    | number   |   10   | 每页显示多少条 |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     |  string  | 委单ID |
+| userId     | true     |  string  | 用户ID |
+| tradeId    | true     |  string  | 交易对ID |
+| buyCoinId  | true     |  string  | 买方币种ID |
+| sellCoinId | true     |  string  | 卖方币种ID |
+| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      | true     |  string  | 委单单价 |
+| count      | true     |  string  | 委单数量 |
+| amount     | true     |  string  | 委单总价 |
+| leftCount  | true     |  string  | 剩余数量 |
+| completeCount |  true |  string  | 完成数量 |
+| completePrice |  true |  string  | 已成交均价 |
+| completeAmount|  true |  string  | 成交总额 |
+| source     | true     |  string  | 来源  |
+| createTime | true     |  string  | 创建时间 |
+| version    | true     |  string  | 版本 |
+| symbol     | true     |  string  | 交易对symbol |
+
+* 响应json:
+```
+data:  {
+       "pageNum": 当前页,
+	"pageSize": 当前页面条数,
+	"total": 总条数,
+	"pages": 总页数,
+        "list":[{
+	        "id": 委单ID,
+	        "userId": 用户ID,
+	       "tradeId": 交易对ID,
+       	       "buyCoinId": 买方币种ID,
+	       "sellCoinId": 卖方币种ID,
+	       "status": 状态,
+	       "type": 交易类型,
+	       "matchType": 委单类型,
+       	       "price": 委单单价,
+	       "count": 委单数量,
+	       "amount": 委单总价,
+	       "leftCount": 剩余数量,
+	       "completeCount": 完成数量,
+	       "source": 来源,
+	       "createTime": 创建时间,
+	       "version": 版本,
+	       "completePrice": 已成交均价,
+	       "completeAmount": 成交总额,
+               "symbol":交易对symbol
+              }]
+}
+```
+#### GET /order/queryMyHisEntrust 查询我的历史订单
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol     | false    | string   |        | 交易对symbol |
+| matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
+| type       | false    | string   |        |BUY:买单 SELL：卖单 |
+| startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| status     | true     | string   |        | COMPLE-TRADE:完全成交 WITHDRAWN:已撤销 | 
+| currentPage| false    | number   |   1    | 当前页数 |
+| pageSize   | false    | number   |   10   | 每页显示多少条 |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     |  string  | 委单ID |
+| userId     | true     |  string  | 用户ID |
+| tradeId    | true     |  string  | 交易对ID |
+| buyCoinId  | true     |  string  | 买方币种ID |
+| sellCoinId | true     |  string  | 卖方币种ID |
+| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      | true     |  string  | 委单单价 |
+| count      | true     |  string  | 委单数量 |
+| amount     | true     |  string  | 委单总价 |
+| leftCount  | true     |  string  | 剩余数量 |
+| completeCount |  true |  string  | 完成数量 |
+| completePrice |  true |  string  | 已成交均价 |
+| completeAmount|  true |  string  | 成交总额 |
+| source     | true     |  string  | 来源  |
+| createTime | true     |  string  | 创建时间 |
+| version    | true     |  string  | 版本 |
+| symbol     | true     |  string  | 交易对symbol |
+
+* 响应json:
+```
+data:  {
+       "pageNum": 当前页,
+	"pageSize": 当前页面条数,
+	"total": 总条数,
+	"pages": 总页数,
+        "list":[{
+	        "id": 委单ID,
+	        "userId": 用户ID,
+	        "tradeId": 交易对ID,
+	        "buyCoinId": 买方币种ID,
+	        "sellCoinId": 卖方币种ID,
+	        "status": 状态,
+	        "type": 交易类型,
+	        "matchType": 委单类型,
+	        "price": 委单单价,
+	        "count": 委单数量,
+	        "amount": 委单总价,
+	        "leftCount": 剩余数量,
+	        "completeCount": 完成数量,
+	        "source": 来源,
+	        "createTime": 创建时间,
+	        "version": 版本,
+	        "completePrice": 已成交均价,
+	        "completeAmount": 成交总额,
+                "symbol":交易对symbol
+              }]
+}
+```
+#### GET  /order/queryMyEntrustOrder 成交明细 
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| symbol     | false    | string   |        | 交易对symbol |
+| matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
+| type       | false    | string   |        |BUY:买单 SELL：卖单 |
+| startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| currentPage| false    | number   |   1    | 当前页数 |
+| pageSize   | false    | number   |   10   | 每页显示多少条 |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| entrustId  | true     | string   | 委单ID  |
+| type       | true     | string   | 委单类型（BUY:买单 SELL：卖单） |
+| tradeId    | true     | string   | 交易对ID |
+| buyCoinId  | true     | string   | 买方币种ID |
+| sellCoinId | true     | string   | 卖方币种ID |
+| symbol     | true     | string   | 交易对symbol |
+| matchType  | true     | string   | LIMIT:限价单 MARKET:市价单 |
+| price      | true     | string   | 成交单价 |
+| count      | true     | string   | 成交数量 |
+| amount     | true     | string   | 成交总额 |
+| fees       | true     | string   | 手续费   |
+
+* 响应json:
+```
+data:  {
+       "pageNum": 当前页,
+	"pageSize": 当前页面条数,
+	"total": 总条数,
+	"pages": 总页数,
+        "list":[{
+               "entrustId":委单ID,
+               "type" :交易类型,
+               "tradeId" : 交易对ID,
+               "buyCoinId" :买方币种ID,
+               "sellCoinId" : 卖方币种ID,
+               "symbol" : 交易对symbol,
+               "matchType" : 委单类型 LIMIT:限价单 MARKET:市价单
+               "price" :成交单价,
+               "count" : 成交数量,
+               "amount" :成交总额,
+               "fees" :手续费
+               }]
+}
+```
+#### POST /dw/addWithdraw 新增申请提币
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| coinName   | true     | string   |        | 币种名称（btc...） |
+| withdrawAddress |true | string   |        | 提币地址   |
+| amount     | true     | string   |        | 提币数量|    
+| networkFees| true     | string   |        | 手续费 |
+| remark     | false    | string   |        | 提币标签 |
+
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+#### POST /dw/cancelWithdraw 撤销提币
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| id         | true     | number   |        | 用户提币ID |
+* 响应参数： status ：success 为成功，其他为失败
+* 响应json：
+```
+status: success
+```
+#### GET /dw/queryWithdrawRecording 查询用户充提记录
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| coinName   | false    | string   |        | 交易对symbol |
+| type       | false    | string   |        | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
+| startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
+| status     | true     | string   |        | COMPLE-TRADE:完全成交 WITHDRAWN:已撤销 | 
+| currentPage| false    | number   |   1    | 当前页数 |
+| pageSize   | false    | number   |   10   | 每页显示多少条 |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     | string   | 充提记录ID |
+| userId     | true     | string   | 用户ID    |
+| coinId     | true     | string   | 币种ID    |
+| type       | true     | string   | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
+| status     | true     | string   | 状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核 |
+| amount     | true     | string   | 数量 |
+| networkFees| true     | string   | 手续费 |
+| withdrawAddress | true | string  | 提币地址 |
+| rechargeAddress | true | string  | 充值地址 |
+| source     | true     | string   | 来源 |
+| hash       | true     | string   | 交易哈希 |
+| successCount | true   | string   | 成功确认数 |
+| confirmationCount | true | string |  确认数 |
+| createTime | true     | string   | 创建时间 |
+| updateTime | true     | string   | 后修改时间 |
+| coinName   | true     | string   |  币种名称  |
