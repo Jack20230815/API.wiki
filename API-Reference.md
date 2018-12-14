@@ -620,8 +620,30 @@ status: success
 | successCount | true   | string   | 成功确认数 |
 | confirmationCount | true | string |  确认数 |
 | createTime | true     | string   | 创建时间 |
-| updateTime | true     | string   | 后修改时间 |
+| updateTime | true     | string   | 最后修改时间 |
 | coinName   | true     | string   |  币种名称  |
+
+* 响应json：
+```
+data:{
+    "id": 充提记录ID,
+    "userId": 用户ID,
+    "coinId": 币种ID,
+    "type": 交易类型 RECHARGE:充值 WITHDRAW:提现,
+    "status":状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核,
+    "amount": 数量,
+    "networkFees": 手续费,
+    "withdrawAddress": 提币地址,
+    "rechargeAddress": 充值地址,
+    "source": 来源,
+    "hash": 交易哈希,
+    "successCount": 成功确认数,
+    "confirmationCount": 确认数,
+    "createTime": 创建时间,
+    "updateTime": 最后修改时间,
+    "coinName": 币种名称,
+}
+
 
 #### GET /personal/getUserFinanceList 用户资产查询
 * 请求参数：
