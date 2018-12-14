@@ -281,7 +281,7 @@ status: success
 	"source": 来源,
 	"createTime": 创建时间,
 	"version": 版本号,
-	"tradeName": "BTC/FBT",
+	"symbol": "btcfbt",
 	"typeName": "买单",
 	"completePrice": 已完成均价,
 	"completeAmount": 已完成总额
