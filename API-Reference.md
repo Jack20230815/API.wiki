@@ -623,3 +623,37 @@ status: success
 | createTime | true     | string   | 创建时间 |
 | updateTime | true     | string   | 后修改时间 |
 | coinName   | true     | string   |  币种名称  |
+
+#### GET /personal/getUserFinanceList 用户资产查询
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| selectType | true     | string   | all    | all：查询用户所有资产 noall：查询用户非0资产  |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| coinName   | true     | string   | 币种名称  |
+| total      | true     | string   | 可用余额 |
+| frozen     | true     | string   | 冻结余额 |
+| financing  | true     | string   | 理财余额 |
+
+* 响应json：
+```
+data:{
+    "coinName": 币种名称,
+    "total": 可用余额,
+    "frozen": 冻结余额,
+    "financing": 理财余额
+
+}
+```
+
+#### GET /coin/enabled 获取币种信息列表
+* 无请求参数
+* 响应参数: 
+```
+data:[大写币种名称]
+```
