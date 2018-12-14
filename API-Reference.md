@@ -599,7 +599,6 @@ status: success
 | type       | false    | string   |        | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
 | startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
 | endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
-| status     | true     | string   |        | COMPLE-TRADE:完全成交 WITHDRAWN:已撤销 | 
 | currentPage| false    | number   |   1    | 当前页数 |
 | pageSize   | false    | number   |   10   | 每页显示多少条 |
 
