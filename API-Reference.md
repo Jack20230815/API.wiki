@@ -293,7 +293,7 @@ status: success
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 | symbol | false | string  | 交易对symbol |
-| type   | true  | string  | BUY:买单 SELL：卖单 |
+| type   | false | string  | BUY:买单 SELL：卖单 |
 
 * 响应参数：
 
@@ -316,7 +316,6 @@ status: success
 | completeAmount|  true |  string  | 成交总额 |
 | source     | true     |  string  | 来源  |
 | createTime | true     |  string  | 创建时间 |
-| fees       | true     |  string  | 手续费   |
 | version    | true     |  string  | 版本 |
 | symbol     | true     |  string  | 交易对symbol |
 
@@ -341,7 +340,6 @@ data:  [{
 	"version": 版本,
 	"completePrice": 已成交均价,
 	"completeAmount": 成交总额,
-        "fees":手续费,
         "symbol":交易对symbol
 }]
 ```
@@ -454,7 +452,7 @@ data:  {
 | type       | false    | string   |        |BUY:买单 SELL：卖单 |
 | startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
 | endTime    | false    | string   |        | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss |
-| status     | true     | string   |        | COMPLE-TRADE:完全成交 WITHDRAWN:已撤销 | 
+| status     | false    | string   |        | COMPLE-TRADE:完全成交 WITHDRAWN:已撤销 | 
 | currentPage| false    | number   |   1    | 当前页数 |
 | pageSize   | false    | number   |   10   | 每页显示多少条 |
 
@@ -529,6 +527,7 @@ data:  {
 
 |  参数名称  | 是否必须 |    类型    |  描述      |
 |------------|----------|----------|------------|
+| id         | true     | string   | 成交明细ID  |
 | entrustId  | true     | string   | 委单ID  |
 | type       | true     | string   | 委单类型（BUY:买单 SELL：卖单） |
 | tradeId    | true     | string   | 交易对ID |
@@ -540,6 +539,7 @@ data:  {
 | count      | true     | string   | 成交数量 |
 | amount     | true     | string   | 成交总额 |
 | fees       | true     | string   | 手续费   |
+| createTime | true     | string   | 成交时间  |
 
 * 响应json:
 ```
