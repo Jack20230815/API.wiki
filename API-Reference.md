@@ -236,7 +236,7 @@ status: success
 | symbol     |   false  | string | 交易对symbol   |
 | type       | false    | string | BUY:买单 SELL：卖单 |
 | startTime |  false    | string | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
-| endTime   | true      | string | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss | 
+| endTime   | false    | string | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss | 
 
 * 响应数据：
 
