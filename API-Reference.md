@@ -643,7 +643,7 @@ data:{
     "updateTime": 最后修改时间,
     "coinName": 币种名称,
 }
-
+```
 
 #### GET /personal/getUserFinanceList 用户资产查询
 * 请求参数：
