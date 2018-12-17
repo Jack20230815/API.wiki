@@ -29,8 +29,8 @@
 | 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
 | 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
 | 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | Y   |
-| 用户资产 | [/personal/getUserFinanceList]() | GET | 用户资产查询  | N  |
-| 币种信息 | [/coin/enabled]() | GET | 获取币种信息列表  | N |
+| 用户资产 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
+| 币种信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 ## 市场行情
 #### GET /market/kline 获得指定交易对的K线数据
 * 请求参数：
