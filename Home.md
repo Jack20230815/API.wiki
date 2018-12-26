@@ -10,4 +10,4 @@ Welcome to the API wiki!
 
 <a href="https://github.com/bizuyun/API/wiki/API-Reference">API Reference</a>
 
-<a href="">错误代码</a>
+<a href="https://github.com/bizuyun/API/wiki/%E9%94%99%E8%AF%AF%E4%BB%A3%E7%A0%81">错误代码</a>
