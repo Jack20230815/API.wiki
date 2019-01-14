@@ -19,16 +19,16 @@
 | 市场行情 | [/market/tradeInfo](#get--markettradeinfo-获得全部交易对计价单位和小数位)| GET| 获得全部交易对计价单位和小数位 | N |
 | 币币交易 | [/order/batchCancel](#post-orderbatchcancel-按委单id批量撤单)| POST | 按委单ID批量撤单| Y |
 | 币币交易 | [/order/batchCancelOpenOrders](#post-orderbatchcancelopenorders-按条件批量撤单) | POST | 按条件批量撤单 | Y  |
-| 币币交易 | [/order/matchResults](#get-ordermatchresults-查询用户当前成交历史成交)| GET  | 查询用户当前成交、历史成交 | Y  |
-| 币币交易 | [/order/openOrders](#get-orderopenorders-查询用户当前未成交订单)  | GET | 查询用户当前未成交订单 | Y |
+| 币币交易 | [/order/matchResults](#get-ordermatchresults-查询用户当前成交历史成交)| GET  | 查询用户当前成交、历史成交 | N  |
+| 币币交易 | [/order/openOrders](#get-orderopenorders-查询用户当前未成交订单)  | GET | 查询用户当前未成交订单 | N |
 | 币币交易 | [/order/cancelEntrust](#post-ordercancelentrust-按order-id撤销一个订单)| POST | 按order-id撤销一个订单| Y  |
 | 币币交易 | [/order/saveEntrust](#post-ordersaveentrust-下单) | POST | 下单| Y |
-| 币币交易 | [/order/queryMyEntrust](#get-orderquerymyentrust-查询我的委单)| GET| 查询我得委单 | Y |
-| 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | Y |
-| 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | Y |
+| 币币交易 | [/order/queryMyEntrust](#get-orderquerymyentrust-查询我的委单)| GET| 查询我得委单 | N |
+| 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | N |
+| 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | N |
 | 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
 | 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
-| 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | Y   |
+| 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
 | 用户资产 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
 | 币种信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 ## 市场行情
