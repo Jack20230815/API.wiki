@@ -37,7 +37,7 @@
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-|    symbol  | true     |   string  |      | 交易对标识(BTC_USDT,ETH_USDT...)                                 |
+|    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
 |  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
 |  klineStep | true     |   string  |      | 长度(step0=50,STEP1=100,STEP2=150,STEP3=200,STEP4=250,STEP5=300) |
 
@@ -83,7 +83,7 @@ data: [
 * 请求数据：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
-|  symbol   | true     |   string  |        |    交易对名称(BTC_USDT,ETH_USDT)     |
+|  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
 
 * 响应数据：
 
@@ -120,7 +120,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |------------|----------|----------|--------|-------------------------------------|
-|  symbol   | true     |   string  |        |    交易对名称(BTC_USDT,ETH_USDT)     |
+|  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
 
 * 响应参数：
 
@@ -146,7 +146,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-|    symbol  | true     |   string  |      | 交易对标识(BTC_USDT,ETH_USDT...)                                 |
+|    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
 |  step      | true     |   string  |      | 深度档数(STEP0=0-99,STEP1=0-19,STEP2=20-39,STEP3=40-59,STEP4=60-79,STEP5=80-99) |
 
 * 响应参数：
@@ -193,7 +193,7 @@ data: [
 ```
 "data": [
     {
-      "symbol": "交易对名称(btc_usdt)",
+      "symbol": "交易对名称(btcusdt)",
       "baseCurrency": "基础币种(btc)",
       "quoteCurrency": "计价币种(usdt)",
       "pricePrecision": 价格小数位,
