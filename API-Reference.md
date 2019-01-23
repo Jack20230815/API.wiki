@@ -369,8 +369,17 @@ status: success
 | symbol     | true      | string  |        | 交易对symbol |
 | type       | true      | string  |        | BUY:买单 SELL：卖单 |
 
-* 响应参数： status ：success 为成功，其他为失败
-* 响应json：
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|---------|-----------|------------|
+| entrustId  | true    |  number   | 委单ID |
+
+* 响应json:
+```
+data:  {
+       "entrustId": 10086
+}
 ```
 status: success
 ```
