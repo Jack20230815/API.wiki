@@ -26,7 +26,7 @@
 | 币币交易 | [/order/queryMyEntrust](#get-orderquerymyentrust-查询我的委单)| GET| 查询我得委单 | N |
 | 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | N |
 | 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | N |
-| 币币交易 | [/order/ /queryOrderById](#get--orderquerymyentrustorder-根据ID查询委单)| GET | 根据ID查询委单 | N |
+| 币币交易 | [/order/ /queryOrderById](#get-orderqueryorderbyid-根据ID查询委单)| GET | 根据ID查询委单 | N |
 | 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
 | 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
 | 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
