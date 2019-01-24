@@ -571,7 +571,7 @@ data:  {
                }]
 }
 ```
-#### GET /order/queryOrderById
+#### GET /order/queryOrderById 根据ID查询委单
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
