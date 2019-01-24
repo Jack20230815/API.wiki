@@ -26,6 +26,7 @@
 | 币币交易 | [/order/queryMyEntrust](#get-orderquerymyentrust-查询我的委单)| GET| 查询我得委单 | N |
 | 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | N |
 | 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | N |
+| 币币交易 | [/order/ /queryOrderById](#get--orderquerymyentrustorder-根据ID查询委单)| GET | 根据ID查询委单 | N |
 | 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
 | 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
 | 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
@@ -572,6 +573,39 @@ data:  {
                }]
 }
 ```
+#### GET /order/queryOrderById
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| orderId    | true     | number   |        | 委单ID |
+
+* 响应参数：
+
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     | string   | 委单ID |
+| userId     | true     | string   | 用户ID |
+| tradeId    | true     | string   | 交易对ID |
+| buyCoinId  | true     | string   | 买方币种ID |
+| sellCoinId | true     | string   | 卖方币种ID|
+| status     | true     | string   | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销）|
+| type       | true     | string   | 委单类型（BUY:买单 SELL：卖单）|
+| matchType  | true     | string    | LIMIT:限价单 MARKET:市价单|
+| price      | true     | string    | 委单价格 |
+| count      | true     | string    | 委单数量 |
+| amount     | true     | string    | 委单金额 |
+| leftCount  | true     | string    | 剩余数量 |
+| completeCount | true  | string    | 成交数量 |
+| completePrice | true  | string    | 成交均价 |
+| completeAmount | true | string    | 成交金额 |
+| source     | true     | string    | 来源 |
+| createTime | true     | string    | 创建数量 |
+| fees       | true     | string    | 手续费 |
+| version    | true     | string    | 版本号 |
+| symbol     | true     | string    | 交易对symbol |
+
+
 #### POST /dw/addWithdraw 新增申请提币
 * 请求参数：
 
