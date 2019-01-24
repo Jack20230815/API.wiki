@@ -258,6 +258,7 @@ status: success
 | completeCount | true | string | 已完成数量 |
 | source | true | string | 来源 |
 | createTime | true | string | 创建时间 |
+| fees   | true | string | 手续费 |  
 | version | true | string | 版本号（乐观锁标识） |
 | symbol  | true | string | 交易对symbol  |
 | completePrice |  true | string | 已完成均价 |
@@ -281,6 +282,7 @@ status: success
 	"completeCount": 已完成数量,
 	"source": 来源,
 	"createTime": 创建时间,
+        "fees": 手续费,
 	"version": 版本号,
 	"symbol": "btcfbt",
 	"typeName": "买单",
@@ -317,6 +319,7 @@ status: success
 | completeAmount|  true |  string  | 成交总额 |
 | source     | true     |  string  | 来源  |
 | createTime | true     |  string  | 创建时间 |
+| fees       | true     |  string  | 手续费 |
 | version    | true     |  string  | 版本 |
 | symbol     | true     |  string  | 交易对symbol |
 
@@ -338,6 +341,7 @@ data:  [{
 	"completeCount": 完成数量,
 	"source": 来源,
 	"createTime": 创建时间,
+        "fees": 手续费,
 	"version": 版本,
 	"completePrice": 已成交均价,
 	"completeAmount": 成交总额,
@@ -379,7 +383,7 @@ status: success
 * 响应json:
 ```
 data:  {
-       "entrustId": 10086
+       "entrustId": 委单ID
 }
 ```
 
@@ -417,6 +421,7 @@ data:  {
 | completeAmount|  true |  string  | 成交总额 |
 | source     | true     |  string  | 来源  |
 | createTime | true     |  string  | 创建时间 |
+| fees       | true     |  string  | 手续费   |
 | version    | true     |  string  | 版本 |
 | symbol     | true     |  string  | 交易对symbol |
 
@@ -443,6 +448,7 @@ data:  {
 	       "completeCount": 完成数量,
 	       "source": 来源,
 	       "createTime": 创建时间,
+               "fees": 手续费,
 	       "version": 版本,
 	       "completePrice": 已成交均价,
 	       "completeAmount": 成交总额,
@@ -485,6 +491,7 @@ data:  {
 | completeAmount|  true |  string  | 成交总额 |
 | source     | true     |  string  | 来源  |
 | createTime | true     |  string  | 创建时间 |
+| fees       | true     |  string  | 手续费   |
 | version    | true     |  string  | 版本 |
 | symbol     | true     |  string  | 交易对symbol |
 
@@ -511,6 +518,7 @@ data:  {
 	        "completeCount": 完成数量,
 	        "source": 来源,
 	        "createTime": 创建时间,
+                "fees": 手续费,
 	        "version": 版本,
 	        "completePrice": 已成交均价,
 	        "completeAmount": 成交总额,
