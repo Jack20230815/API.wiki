@@ -382,8 +382,6 @@ data:  {
        "entrustId": 10086
 }
 ```
-status: success
-```
 
 #### GET /order/queryMyEntrust 查询我的委单
 * 请求参数：
