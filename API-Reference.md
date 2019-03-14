@@ -86,6 +86,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
 
+
 * 响应数据：
 
 |  参数名称  | 是否必须 |    类型    |  描述      |
