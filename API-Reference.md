@@ -380,13 +380,11 @@ status: success
 
 |  参数名称  | 是否必须 |    类型    |  描述      |
 |------------|---------|-----------|------------|
-| entrustId  | true    |  number   | 委单ID |
+| data  | true    |  number   | 委单ID |
 
 * 响应json:
 ```
-data:  {
-       "entrustId": 委单ID
-}
+data:  委单ID
 ```
 
 #### GET /order/queryMyEntrust 查询我的委单
