@@ -19,7 +19,7 @@
 | 市场行情 | [/market/tradeInfo](#get--markettradeinfo-获得全部交易对计价单位和小数位)| GET| 获得全部交易对计价单位和小数位 | N |
 | 币币交易 | [/order/batchCancel](#post-orderbatchcancel-按委单id批量撤单)| POST | 按委单ID批量撤单| Y |
 | 币币交易 | [/order/batchCancelOpenOrders](#post-orderbatchcancelopenorders-按条件批量撤单) | POST | 按条件批量撤单 | Y  |
-| 币币交易 | [/order/matchResults](#get-ordermatchresults-查询用户当前成交历史成交)| GET  | 查询用户当前成交、历史成交 | N  |
+| 币币交易 | [/order/matchResults **(已废弃)**](#get-ordermatchresults-查询用户当前成交历史成交)| GET  | 查询用户当前成交、历史成交 | N  |
 | 币币交易 | [/order/openOrders](#get-orderopenorders-查询用户当前未成交订单)  | GET | 查询用户当前未成交订单 | N |
 | 币币交易 | [/order/cancelEntrust](#post-ordercancelentrust-按order-id撤销一个订单)| POST | 按order-id撤销一个订单| Y  |
 | 币币交易 | [/order/saveEntrust](#post-ordersaveentrust-下单) | POST | 下单| Y |
