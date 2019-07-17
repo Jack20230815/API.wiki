@@ -45,7 +45,9 @@ https://api.fubt.co
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
 |  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
-|  klineStep | true     |   string  |      | 长度(step0=50,STEP1=100,STEP2=150,STEP3=200,STEP4=250,STEP5=300) |
+|  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
+
+
 
 * 响应参数：
 ```
