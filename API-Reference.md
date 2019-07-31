@@ -736,12 +736,12 @@ data:{
 data:[大写币种名称]
 ```
 
-#### GET /personal/getUserFinanceList 汇率折算
+#### GET /coin/exchange 汇率折算
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-| shortName| true     | string   |  CNY   |   |
+| shortName| true     | string   |  CNY   |   |  
 
 * 响应参数：
 * 响应json：
