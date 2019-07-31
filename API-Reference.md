@@ -37,6 +37,7 @@ https://api.fubt.co
 | 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
 | 用户资产 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
 | 币种信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
+| 汇率折算 | [/coin/exchange](#get-coinenabled-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
 ## 市场行情
 #### GET /market/kline 获得指定交易对的K线数据
 * 请求参数：
@@ -733,4 +734,23 @@ data:{
 * 响应参数: 
 ```
 data:[大写币种名称]
+```
+
+#### GET /personal/getUserFinanceList 汇率折算
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| shortName| true     | string   |  CNY   |   |
+
+* 响应参数：
+* 响应json：
+```
+data:{
+    "BTC":"68191.28",
+    "ETH":"1453.42",
+    "FBT":"1",
+    "USDT":"6.9905"
+
+}
 ```
