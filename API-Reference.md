@@ -744,6 +744,7 @@ data:[大写币种名称]
 | shortName| true     | string   |  CNY   |   |  
 
 * 响应参数：
+"BTC":"68191.28" 表示BTC的价格为68191.28
 * 响应json：
 ```
 data:{
