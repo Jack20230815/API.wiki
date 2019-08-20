@@ -8,7 +8,7 @@ https://api.fubt.co
 | 参数名称  |  类型  |                          说明                                      |
 |----------|--------|-------------------------------------------------------------------|
 |  status  | string |  返回状态码 （success，failure） success为请求成功，failure为请求失败 |
-|  message | string |                       返回错误码                                   |
+|  message | string |                       返回错误码(参考错误代码）                                  |
 |  data    | Object | 具体接口返回数据                                                     |
 
  **```symbol```** 规则：
