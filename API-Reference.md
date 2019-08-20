@@ -61,17 +61,17 @@ data: [
 * 无必填请求参数
 * 响应参数
 
-|  参数名称  | 是否必须 |    类型    |                  描述                                           |
+|  参数名称   |    类型    |                  描述                                           |
 |------------|----------|----------|----------------------------------------------------------------|
-| tradeName  | true     | string   |  交易对名称 |
-| buy        | true     | number   |  买一价格   |
-| sell       | true     | number   |  卖一价格   |
-| high       | true     | number   |  最高价     |
-| low        | true     | number   |  最低价     |
-| last       | true     | number   |  最新价     |
-| open       | true     | number   |  开盘价     |
-| chg        | true     | number   |  涨跌       |
-| vol24hour  | true     | number   | 24小时成交量 |
+| tradeName  | string   |  交易对名称 |
+| buy        | number   |  买一价格   |
+| sell       | number   |  卖一价格   |
+| high       | number   |  最高价     |
+| low        | number   |  最低价     |
+| last       | number   |  最新价     |
+| open       | number   |  开盘价     |
+| chg        | number   |  涨跌       |
+| vol24hour  | number   | 24小时成交量 |
 
 * 响应json:
 ```
