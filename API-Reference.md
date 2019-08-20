@@ -98,17 +98,17 @@ data: [
 
 * 响应数据：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| tradeName  | true     | string   |  交易对名称 |
-| buy        | true     | number   |  买一价格   |
-| sell       | true     | number   |  卖一价格   |
-| high       | true     | number   |  最高价     |
-| low        | true     | number   |  最低价     |
-| last       | true     | number   |  最新价     |
-| open       | true     | number   |  开盘价     |
-| chg        | true     | number   |  涨跌       |
-| vol24hour  | true     | number   | 24小时成交量 |
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+| tradeName | string   |  交易对名称 |
+| buy       | number   |  买一价格   |
+| sell      | number   |  卖一价格   |
+| high      | number   |  最高价     |
+| low       | number   |  最低价     |
+| last      | number   |  最新价     |
+| open      | number   |  开盘价     |
+| chg       | number   |  涨跌       |
+| vol24hour | number   | 24小时成交量 |
 
 * 响应json:
 ```
@@ -135,12 +135,12 @@ data: [
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-|  price    | true     | number    | 成交价格   |
-|  amount   | true     | number    | 成交数量   |
-|  direction| true     | string    | 成交方向(BUY,SELL) |
-|  time     | true     | number    | 时间戳 |
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+|  price    | number    | 成交价格   |
+|  amount   | number    | 成交数量   |
+|  direction| string    | 成交方向(BUY,SELL) |
+|  time     | number    | 时间戳 |
 
 * 响应json:
 ```
@@ -162,14 +162,14 @@ data: [
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| buy       |  true    |array[object] | 买-深度数据集合 |
-| price     |  true    | number    |    价格    |
-| amount    |  true    | number    |    数量    | 
-| sell      |  true    | array[object] | 卖深度数据集合 |
-| price     |  true    | number    | 价格       |
-| amount    |  true    | number    | 数量       |
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+| buy       |array[object] | 买-深度数据集合 |
+| price     | number    |    价格    |
+| amount    | number    |    数量    | 
+| sell      | array[object] | 卖深度数据集合 |
+| price     | number    | 价格       |
+| amount    | number    | 数量       |
 
 * 响应json:
 ```
@@ -191,13 +191,13 @@ data: [
 * 无请求参数
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| symbol         | true | string | 交易对名称 |
-| baseCurrency   | true | string | 基础币种 |
-| quoteCurrency  | true | string | 计价币种 |
-| pricePrecision | true | number | 价格小数位 |
-| countPrescision | true| number | 数量小数位 |
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+| symbol         | string | 交易对名称 |
+| baseCurrency   | string | 基础币种 |
+| quoteCurrency  | string | 计价币种 |
+| pricePrecision | number | 价格小数位 |
+| countPrescision| number | 数量小数位 |
 
 * 响应json:
 
@@ -251,28 +251,28 @@ status: success
 
 * 响应数据：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id        | true  | string | 委单ID |
-| userId    | true   | string  | 用户ID |
-| tradeId  | true | string | 交易对ID |
-| buyCoinId | true | string | 买方币种ID |
-| sellCoinId | true  | string | 卖方币种ID |
-| status | true | string |  状态 （NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type | true | string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType | true | string | LIMIT:限价单 MARKET:市价单 |
-| price | true | string | 委托单价 |
-| count | true | string | 委托数量 |
-| amount | true | string | 委托总额 |
-| leftCount | true | string | 剩余数量 |
-| completeCount | true | string | 已完成数量 |
-| source | true | string | 来源 |
-| createTime | true | string | 创建时间 |
-| fees   | true | string | 手续费 |  
-| version | true | string | 版本号（乐观锁标识） |
-| symbol  | true | string | 交易对symbol  |
-| completePrice |  true | string | 已完成均价 |
-| completeAmount | true | string | 已完成总额 |
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+| id       | string | 委单ID |
+| userId   | string  | 用户ID |
+| tradeId  | string | 交易对ID |
+| buyCoinId | string | 买方币种ID |
+| sellCoinId| string | 卖方币种ID |
+| status | string |  状态 （NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type | string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType| string | LIMIT:限价单 MARKET:市价单 |
+| price | string | 委托单价 |
+| count | string | 委托数量 |
+| amount| string | 委托总额 |
+| leftCount | string | 剩余数量 |
+| completeCount | string | 已完成数量 |
+| source | string | 来源 |
+| createTime | string | 创建时间 |
+| fees   | string | 手续费 |  
+| version | string | 版本号（乐观锁标识） |
+| symbol  | string | 交易对symbol  |
+| completePrice | string | 已完成均价 |
+| completeAmount | string | 已完成总额 |
 
 * 响应json：
 ```
@@ -310,28 +310,28 @@ status: success
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     |  string  | 委单ID |
-| userId     | true     |  string  | 用户ID |
-| tradeId    | true     |  string  | 交易对ID |
-| buyCoinId  | true     |  string  | 买方币种ID |
-| sellCoinId | true     |  string  | 卖方币种ID |
-| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      | true     |  string  | 委单单价 |
-| count      | true     |  string  | 委单数量 |
-| amount     | true     |  string  | 委单总价 |
-| leftCount  | true     |  string  | 剩余数量 |
-| completeCount |  true |  string  | 完成数量 |
-| completePrice |  true |  string  | 已成交均价 |
-| completeAmount|  true |  string  | 成交总额 |
-| source     | true     |  string  | 来源  |
-| createTime | true     |  string  | 创建时间 |
-| fees       | true     |  string  | 手续费 |
-| version    | true     |  string  | 版本 |
-| symbol     | true     |  string  | 交易对symbol |
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| id         |  string  | 委单ID |
+| userId     |  string  | 用户ID |
+| tradeId    |  string  | 交易对ID |
+| buyCoinId  |  string  | 买方币种ID |
+| sellCoinId |  string  | 卖方币种ID |
+| status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      |  string  | 委单单价 |
+| count      |  string  | 委单数量 |
+| amount     |  string  | 委单总价 |
+| leftCount  |  string  | 剩余数量 |
+| completeCount |  string  | 完成数量 |
+| completePrice |  string  | 已成交均价 |
+| completeAmount|  string  | 成交总额 |
+| source     |  string  | 来源  |
+| createTime |  string  | 创建时间 |
+| fees       |  string  | 手续费 |
+| version    |  string  | 版本 |
+| symbol     |  string  | 交易对symbol |
 
 * 响应json:
 ```
@@ -386,9 +386,9 @@ status: success
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|---------|-----------|------------|
-| data  | true    |  number   | 委单ID |
+|  参数名称  |    类型    |  描述      |
+|------------|-----------|------------|
+| data  |  number   | 委单ID |
 
 * 响应json:
 ```
@@ -410,28 +410,28 @@ data:  委单ID
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     |  string  | 委单ID |
-| userId     | true     |  string  | 用户ID |
-| tradeId    | true     |  string  | 交易对ID |
-| buyCoinId  | true     |  string  | 买方币种ID |
-| sellCoinId | true     |  string  | 卖方币种ID |
-| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      | true     |  string  | 委单单价 |
-| count      | true     |  string  | 委单数量 |
-| amount     | true     |  string  | 委单总价 |
-| leftCount  | true     |  string  | 剩余数量 |
-| completeCount |  true |  string  | 完成数量 |
-| completePrice |  true |  string  | 已成交均价 |
-| completeAmount|  true |  string  | 成交总额 |
-| source     | true     |  string  | 来源  |
-| createTime | true     |  string  | 创建时间 |
-| fees       | true     |  string  | 手续费   |
-| version    | true     |  string  | 版本 |
-| symbol     | true     |  string  | 交易对symbol |
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| id         |  string  | 委单ID |
+| userId     |  string  | 用户ID |
+| tradeId    |  string  | 交易对ID |
+| buyCoinId  |  string  | 买方币种ID |
+| sellCoinId |  string  | 卖方币种ID |
+| status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      |  string  | 委单单价 |
+| count       |  string  | 委单数量 |
+| amount     |  string  | 委单总价 |
+| leftCount  |  string  | 剩余数量 |
+| completeCount |  string  | 完成数量 |
+| completePrice |  string  | 已成交均价 |
+| completeAmount|  string  | 成交总额 |
+| source     |  string  | 来源  |
+| createTime |  string  | 创建时间 |
+| fees       |  string  | 手续费   |
+| version    |  string  | 版本 |
+| symbol     |  string  | 交易对symbol |
 
 * 响应json:
 ```
@@ -480,28 +480,28 @@ data:  {
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     |  string  | 委单ID |
-| userId     | true     |  string  | 用户ID |
-| tradeId    | true     |  string  | 交易对ID |
-| buyCoinId  | true     |  string  | 买方币种ID |
-| sellCoinId | true     |  string  | 卖方币种ID |
-| status     | true     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type       | true     |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  | true     |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      | true     |  string  | 委单单价 |
-| count      | true     |  string  | 委单数量 |
-| amount     | true     |  string  | 委单总价 |
-| leftCount  | true     |  string  | 剩余数量 |
-| completeCount |  true |  string  | 完成数量 |
-| completePrice |  true |  string  | 已成交均价 |
-| completeAmount|  true |  string  | 成交总额 |
-| source     | true     |  string  | 来源  |
-| createTime | true     |  string  | 创建时间 |
-| fees       | true     |  string  | 手续费   |
-| version    | true     |  string  | 版本 |
-| symbol     | true     |  string  | 交易对symbol |
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| id         |  string  | 委单ID |
+| userId     |  string  | 用户ID |
+| tradeId    |  string  | 交易对ID |
+| buyCoinId  |  string  | 买方币种ID |
+| sellCoinId |  string  | 卖方币种ID |
+| status    |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
+| type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
+| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      |  string  | 委单单价 |
+| count      |  string  | 委单数量 |
+| amount     |  string  | 委单总价 |
+| leftCount  |  string  | 剩余数量 |
+| completeCount |  string  | 完成数量 |
+| completePrice |  string  | 已成交均价 |
+| completeAmount|  string  | 成交总额 |
+| source     |  string  | 来源  |
+| createTime  |  string  | 创建时间 |
+| fees       |  string  | 手续费   |
+| version    |  string  | 版本 |
+| symbol     |  string  | 交易对symbol |
 
 * 响应json:
 ```
@@ -549,21 +549,21 @@ data:  {
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     | string   | 成交明细ID  |
-| entrustId  | true     | string   | 委单ID  |
-| type       | true     | string   | 委单类型（BUY:买单 SELL：卖单） |
-| tradeId    | true     | string   | 交易对ID |
-| buyCoinId  | true     | string   | 买方币种ID |
-| sellCoinId | true     | string   | 卖方币种ID |
-| symbol     | true     | string   | 交易对symbol |
-| matchType  | true     | string   | LIMIT:限价单 MARKET:市价单 |
-| price      | true     | string   | 成交单价 |
-| count      | true     | string   | 成交数量 |
-| amount     | true     | string   | 成交总额 |
-| fees       | true     | string   | 手续费   |
-| createTime | true     | string   | 成交时间  |
+|  参数名称   |    类型    |  描述      |
+|------------|----------|------------|
+| id         | string   | 成交明细ID  |
+| entrustId  | string   | 委单ID  |
+| type        | string   | 委单类型（BUY:买单 SELL：卖单） |
+| tradeId    | string   | 交易对ID |
+| buyCoinId  | string   | 买方币种ID |
+| sellCoinId | string   | 卖方币种ID |
+| symbol     | string   | 交易对symbol |
+| matchType  | string   | LIMIT:限价单 MARKET:市价单 |
+| price      | string   | 成交单价 |
+| count      | string   | 成交数量 |
+| amount     | string   | 成交总额 |
+| fees       | string   | 手续费   |
+| createTime | string   | 成交时间  |
 
 * 响应json:
 ```
@@ -623,13 +623,13 @@ data:  {
 #### POST /dw/addWithdraw 新增申请提币
 * 请求参数：
 
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| coinName   | true     | string   |        | 币种名称（btc...） |
-| withdrawAddress |true | string   |        | 提币地址   |
-| amount     | true     | string   |        | 提币数量|    
-| networkFees| true     | string   |        | 手续费 |
-| remark     | false    | string   |        | 提币标签 |
+|  参数名称  |    类型    | 默认值 |                  描述                                           |
+|------------|----------|--------|----------------------------------------------------------------|
+| coinName   | string   |        | 币种名称（btc...） |
+| withdrawAddress | string   |        | 提币地址   |
+| amount     | string   |        | 提币数量|    
+| networkFees| string   |        | 手续费 |
+| remark      | string   |        | 提币标签 |
 
 * 响应参数： status ：success 为成功，其他为失败
 * 响应json：
@@ -661,24 +661,24 @@ status: success
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     | string   | 充提记录ID |
-| userId     | true     | string   | 用户ID    |
-| coinId     | true     | string   | 币种ID    |
-| type       | true     | string   | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
-| status     | true     | string   | 状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核 |
-| amount     | true     | string   | 数量 |
-| networkFees| true     | string   | 手续费 |
-| withdrawAddress | true | string  | 提币地址 |
-| rechargeAddress | true | string  | 充值地址 |
-| source     | true     | string   | 来源 |
-| hash       | true     | string   | 交易哈希 |
-| successCount | true   | string   | 成功确认数 |
-| confirmationCount | true | string |  确认数 |
-| createTime | true     | string   | 创建时间 |
-| updateTime | true     | string   | 最后修改时间 |
-| coinName   | true     | string   |  币种名称  |
+|  参数名称 |    类型    |  描述      |
+|-----------|----------|------------|
+| id         | string   | 充提记录ID |
+| userId   | string   | 用户ID    |
+| coinId   | string   | 币种ID    |
+| type     | string   | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
+| status   | string   | 状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核 |
+| amount    | string   | 数量 |
+| networkFees| string   | 手续费 |
+| withdrawAddress | string  | 提币地址 |
+| rechargeAddress | string  | 充值地址 |
+| source     | string   | 来源 |
+| hash       | string   | 交易哈希 |
+| successCount | string   | 成功确认数 |
+| confirmationCount | string |  确认数 |
+| createTime | string   | 创建时间 |
+| updateTime | string   | 最后修改时间 |
+| coinName   | string   |  币种名称  |
 
 * 响应json：
 ```
@@ -711,12 +711,12 @@ data:{
 
 * 响应参数：
 
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| coinName   | true     | string   | 币种名称  |
-| total      | true     | string   | 可用余额 |
-| frozen     | true     | string   | 冻结余额 |
-| financing  | true     | string   | 理财余额 |
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| coinName   | string   | 币种名称  |
+| total     | string   | 可用余额 |
+| frozen    | string   | 冻结余额 |
+| financing | string   | 理财余额 |
 
 * 响应json：
 ```
