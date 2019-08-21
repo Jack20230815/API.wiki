@@ -35,9 +35,9 @@ https://api.fubt.co
 | 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
 | 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
 | 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
-| 用户资产 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
-| 币种信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
-| 汇率折算 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
+| 基础信息 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
+| 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
+| 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
 ## 市场行情
 #### GET /market/kline 获得指定交易对的K线数据
 * 请求参数：
@@ -647,6 +647,7 @@ status: success
 ```
 status: success
 ```
+## 基础信息
 #### GET /dw/queryWithdrawRecording 查询用户充提记录
 * 请求参数：
 
