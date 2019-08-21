@@ -647,7 +647,6 @@ status: success
 ```
 status: success
 ```
-## 基础信息
 #### GET /dw/queryWithdrawRecording 查询用户充提记录
 * 请求参数：
 
@@ -702,7 +701,7 @@ data:{
     "coinName": 币种名称,
 }
 ```
-
+## 基础信息
 #### GET /personal/getUserFinanceList 用户资产查询
 * 请求参数：
 
