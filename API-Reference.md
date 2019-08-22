@@ -39,9 +39,7 @@ https://api.fubt.co
 | 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 | 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
 ## 市场行情
-<details>
-<summary> #### GET /market/kline 获得指定交易对的K线数据 </summary>
-<pre><code>
+#### GET /market/kline 获得指定交易对的K线数据
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -59,8 +57,6 @@ data: [
       最高价,开盘价,最低价,收盘价,成交量,时间戳
     ]
 ```
-</code></pre>
-</details>
 #### GET /market/tickers 获得全部交易对的信息
 * 无必填请求参数
 * 响应参数
