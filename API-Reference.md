@@ -39,7 +39,9 @@ https://api.fubt.co
 | 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 | 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
 ## 市场行情
-#### GET /market/kline 获得指定交易对的K线数据
+<details>
+<summary>GET /market/kline **获得指定交易对的K线数据** </summary>
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -48,8 +50,6 @@ https://api.fubt.co
 |  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
 |  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
 
-
-
 * 响应参数：
 ```
 data: [
@@ -57,6 +57,8 @@ data: [
       最高价,开盘价,最低价,收盘价,成交量,时间戳
     ]
 ```
+</details>
+
 #### GET /market/tickers 获得全部交易对的信息
 * 无必填请求参数
 * 响应参数
