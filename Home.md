@@ -5,7 +5,7 @@ Welcome to the API wiki!
 # REST行情、交易API
 <a href="https://github.com/bizuyun/API/wiki/%E7%AD%BE%E5%90%8D%E8%AE%A4%E8%AF%81">签名认证(重要，请仔细阅读)</a>
 
-<a href="https://github.com/bizuyun/API/wiki/%E8%AF%B7%E6%B1%82%E8%AF%B4%E6%98%8E">请求说明</a>
+<a href="https://github.com/bizuyun/API/wiki/%E8%AF%B7%E6%B1%82%E8%AF%B4%E6%98%8E">请求说明(与签名认证有关联，请仔细阅读)</a>
 
 <a href="https://github.com/bizuyun/API/wiki/API-Reference">API Reference</a>
 
