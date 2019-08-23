@@ -728,25 +728,14 @@ data:{
 
 }
 ```
-<details>
-<summary>  GET  /coin/enabled 获取币种信息列表 </summary>
-
-* 是否需要验签：N
-
+#### GET /coin/enabled 获取币种信息列表
 * 无请求参数
-
 * 响应参数: 
 ```
 data:[大写币种名称]
 ```
-</details>
 
-
-<details>
-<summary>  GET  /coin/exchange 汇率折算 </summary>
-
-* 是否需要验签：N
-
+#### GET /coin/exchange 汇率折算
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -755,7 +744,6 @@ data:[大写币种名称]
 
 * 响应参数：
 "BTC":"68191.28" 表示BTC的价格为68191.28
-
 * 响应json：
 ```
 data:{
@@ -766,4 +754,3 @@ data:{
 
 }
 ```
-</details>
