@@ -38,9 +38,13 @@ https://api.fubt.co
 | 基础信息 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
 | 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 | 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
+
 ## 市场行情
 
-GET /market/kline 获得指定交易对的K线数据 
+<details>
+<summary> GET  /market/kline 获得指定交易对的K线数据 </summary>
+
+* 是否需要验签：N
 
 * 请求参数：
 
@@ -50,17 +54,23 @@ GET /market/kline 获得指定交易对的K线数据
 |  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
 |  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
 
-* 响应参数：
+* 响应数据：
 ```
 data: [
     [
       最高价,开盘价,最低价,收盘价,成交量,时间戳
     ]
 ```
+</details>
 
-#### GET /market/tickers 获得全部交易对的信息
-* 无必填请求参数
-* 响应参数
+<details>
+<summary> GET  /market/tickers 获得全部交易对的信息 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：无
+
+* 响应数据
 
 |  参数名称   |    类型  |                  描述                                           |
 |------------|----------|----------------------------------------------------------------|
@@ -89,13 +99,18 @@ data: [
       "vol24hour": 24小时成交量
     }]
 ```
-#### GET  /market/ticker 获得指定交易对的信息
-* 请求数据：
+</details>
+
+<details>
+<summary> GET  /market/ticker 获得指定交易对的信息 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |-----------|---------|------------|------|------------------------------------|
 |  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
-
 
 * 响应数据：
 
@@ -126,7 +141,12 @@ data: [
       "vol24hour": 24小时成交量
     }]
 ```
-#### GET /market/trade 获得指定交易对的历史成交数据
+</details>
+
+<details>
+<summary> GET  /market/trade 获得指定交易对的历史成交数据 </summary>
+
+* 是否需要验签：N
 
 * 请求参数：
 
@@ -153,7 +173,13 @@ data: [
       "time": 时间戳
     }]
 ```
-#### GET  /market/depth 获得指定交易对深度数据
+</details>
+
+<details>
+<summary> GET  /market/depth 获得指定交易对深度数据 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -188,8 +214,15 @@ data: [
       }
     ]
 ```
-#### GET  /market/tradeInfo 获得全部交易对计价单位和小数位
+</details>
+
+<details>
+<summary> GET  /market/tradeInfo 获得全部交易对计价单位和小数位 </summary>
+
+* 是否需要验签：N
+
 * 无请求参数
+
 * 响应参数：
 
 |  参数名称  |    类型    |  描述      |
@@ -213,8 +246,16 @@ data: [
     }
   ]
 ```
+</details>
+
+
 # 币币交易
-####  POST /order/batchCancel 按委单ID批量撤单
+
+<details>
+<summary>  POST  /order/batchCancel 按委单ID批量撤单 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -222,11 +263,18 @@ data: [
 | ids       | true      | array[number] |   | 单次不超过50个委单id    |
 
 * 响应参数： status ：success 为成功，其他为失败
+
 * 响应json：
 ```
 status: success
 ```
-#### POST /order/batchCancelOpenOrders 按条件批量撤单
+</details>
+
+<details>
+<summary> POST  /order/batchCancelOpenOrders 按条件批量撤单 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -235,73 +283,18 @@ status: success
 | type   | false | string | BUY:买单 SELL：卖单 |
 
 * 响应参数： status ：success 为成功，其他为失败
+
 * 响应json：
 ```
 status: success
 ```
+</details>
 
-#### GET /order/matchResults 查询用户当前成交、历史成交
-* 请求参数：
+<details>
+<summary> GET  /order/openOrders 查询用户当前未成交订单 </summary>
 
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| symbol     |   false  | string | 交易对symbol   |
-| type       | false    | string | BUY:买单 SELL：卖单 |
-| startTime |  false    | string | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
-| endTime   | false    | string | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss | 
+* 是否需要验签：N
 
-* 响应数据：
-
-|  参数名称  |    类型    |  描述      |
-|-----------|----------|------------|
-| id       | string | 委单ID |
-| userId   | string  | 用户ID |
-| tradeId  | string | 交易对ID |
-| buyCoinId | string | 买方币种ID |
-| sellCoinId| string | 卖方币种ID |
-| status | string |  状态 （NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type | string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType| string | LIMIT:限价单 MARKET:市价单 |
-| price | string | 委托单价 |
-| count | string | 委托数量 |
-| amount| string | 委托总额 |
-| leftCount | string | 剩余数量 |
-| completeCount | string | 已完成数量 |
-| source | string | 来源 |
-| createTime | string | 创建时间 |
-| fees   | string | 手续费 |  
-| version | string | 版本号（乐观锁标识） |
-| symbol  | string | 交易对symbol  |
-| completePrice | string | 已完成均价 |
-| completeAmount | string | 已完成总额 |
-
-* 响应json：
-```
-"data":  [{
-	"id": 委单ID,
-	"userId": 用户ID,
-	"tradeId": 交易对ID,
-	"buyCoinId": 买方币种ID,
-	"sellCoinId": 卖方币种ID,
-	"status": 状态,
-	"type": 委单交易类型,
-	"matchType": 委单类型,
-	"price": 委托单价,
-	"count": 委托数量,
-	"amount": 委托总额,
-	"leftCount": 剩余数量,
-	"completeCount": 已完成数量,
-	"source": 来源,
-	"createTime": 创建时间,
-        "fees": 手续费,
-	"version": 版本号,
-	"symbol": "btcfbt",
-	"typeName": "买单",
-	"completePrice": 已完成均价,
-	"completeAmount": 已完成总额
-	}]
-```
-#### GET /order/openOrders 查询用户当前未成交订单 
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -359,7 +352,13 @@ data:  [{
         "symbol":交易对symbol
 }]
 ```
-####  POST /order/cancelEntrust 按order-id撤销一个订单
+</details>
+
+<details>
+<summary>  POST  /order/cancelEntrust 根据委单id撤销一个订单 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -367,12 +366,18 @@ data:  [{
 | id         |   true   |  string  |        | 委单ID |
 
 * 响应参数： status ：success 为成功，其他为失败
+
 * 响应json：
 ```
 status: success
 ```
+</details>
 
-#### POST /order/saveEntrust 下单
+<details>
+<summary>  POST  /order/saveEntrust 下单 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -395,8 +400,13 @@ status: success
 ```
 data:  委单ID
 ```
+</details>
 
-#### GET /order/queryMyEntrust 查询我的委单
+<details>
+<summary>  GET  /order/queryMyEntrust 查询我的委单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -465,7 +475,13 @@ data:  {
               }]
 }
 ```
-#### GET /order/queryMyHisEntrust 查询我的历史订单
+</details>
+
+<details>
+<summary>  GET  /order/queryMyHisEntrust 查询我的历史订单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -535,7 +551,13 @@ data:  {
               }]
 }
 ```
-#### GET  /order/queryMyEntrustOrder 成交明细 
+</details>
+
+<details>
+<summary>  GET  /order/queryMyEntrustOrder 成交明细 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -588,7 +610,13 @@ data:  {
                }]
 }
 ```
-#### GET /order/queryOrderById 根据ID查询委单
+</details>
+
+<details>
+<summary>  GET  /order/queryOrderById 根据ID查询委单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -620,8 +648,13 @@ data:  {
 | version    | true     | string    | 版本号 |
 | symbol     | true     | string    | 交易对symbol |
 
+</details>
 
-#### POST /dw/addWithdraw 新增申请提币
+<details>
+<summary>  POST  /dw/addWithdraw 新增申请提币 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  |    类型    | 默认值 |                  描述                                           |
@@ -637,18 +670,31 @@ data:  {
 ```
 status: success
 ```
-#### POST /dw/cancelWithdraw 撤销提币
+</details>
+
+<details>
+<summary>  POST  /dw/cancelWithdraw 撤销提币 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 | id         | true     | number   |        | 用户提币ID |
 * 响应参数： status ：success 为成功，其他为失败
+
 * 响应json：
 ```
 status: success
 ```
-#### GET /dw/queryWithdrawRecording 查询用户充提记录
+</details>
+
+<details>
+<summary>  GET  /dw/queryWithdrawRecording 查询用户充提记录 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -702,8 +748,15 @@ data:{
     "coinName": 币种名称,
 }
 ```
+</details>
+
 ## 基础信息
-#### GET /personal/getUserFinanceList 用户资产查询
+
+<details>
+<summary>  GET  /personal/getUserFinanceList 用户资产查询 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -729,15 +782,26 @@ data:{
 
 }
 ```
+</details>
 
-#### GET /coin/enabled 获取币种信息列表
+<details>
+<summary>  GET  /coin/enabled 获取币种信息列表 </summary>
+
+* 是否需要验签：N
+
 * 无请求参数
+
 * 响应参数: 
 ```
 data:[大写币种名称]
 ```
+</details>
 
-#### GET /coin/exchange 汇率折算
+<details>
+<summary>  GET  /coin/exchange 汇率折算 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -746,6 +810,7 @@ data:[大写币种名称]
 
 * 响应参数：
 "BTC":"68191.28" 表示BTC的价格为68191.28
+
 * 响应json：
 ```
 data:{
@@ -756,3 +821,4 @@ data:{
 
 }
 ```
+</details>
