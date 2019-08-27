@@ -32,9 +32,9 @@ https://api.fubt.co
 | 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | N |
 | 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | N |
 | 币币交易 | [/order/ /queryOrderById](#get-orderqueryorderbyid-根据ID查询委单)| GET | 根据ID查询委单 | N |
-| 冲提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
-| 冲提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
-| 冲提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
+| 充提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
+| 充提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
+| 充提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
 | 基础信息 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
 | 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
 | 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
