@@ -623,13 +623,13 @@ data:  {
 #### POST /dw/addWithdraw 新增申请提币
 * 请求参数：
 
-|  参数名称  |    类型    | 默认值 |                  描述                                           |
-|------------|----------|--------|----------------------------------------------------------------|
-| coinName   | string   |        | 币种名称（btc...） |
-| withdrawAddress | string   |        | 提币地址   |
-| amount     | string   |        | 提币数量|    
-| networkFees| string   |        | 手续费 |
-| remark      | string   |        | 提币标签 |
+|  参数名称  |  是否必须 |   类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| coinName   |  true   |string   |        | 币种名称（btc...） |
+| withdrawAddress|  true  | string   |        | 提币地址   |
+| amount     |  true  |string   |        | 提币数量|    
+| networkFees| true  |string   |        | 手续费 |
+| remark     | true  |string   |        | 提币标签 |
 
 * 响应参数： status ：success 为成功，其他为失败
 * 响应json：
