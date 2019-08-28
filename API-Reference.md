@@ -629,7 +629,7 @@ data:  {
 | withdrawAddress|  true  | string   |        | 提币地址   |
 | amount     |  true  |string   |        | 提币数量|    
 | networkFees| true  |string   |        | 手续费 |
-| remark     | true  |string   |        | 提币标签 |
+| remark     | false  |string   |        | 提币标签 |
 
 * 响应参数： status ：success 为成功，其他为失败
 * 响应json：
