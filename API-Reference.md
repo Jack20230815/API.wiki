@@ -1,9 +1,41 @@
-# 接口请求基础地址
-```
-https://api.fubt.co
-```
+# 接入说明
 
-响应参数说明：
+接口请求基础地址： 
+```
+https://api.fubt.co 
+```
+<details> 
+<summary> 请求说明：</summary>
+
+- **POST** 请求都是需要进行签名认证的，有关签名认证请仔细阅读**签名认证**。
+
+- 发送请求时请求头中 **Host** 必须为 **域名xxx**
+
+- **POST** 请求头中 **Content-Type** 必须为 **application/json;charset=UTF-8**。
+
+- **POST** 请求参数必须为 **json**，其他参数服务器不会接收。
+
+- 所有请求中，参数accessKey为必须，如果不传此值，服务直接返回错误，**如果请求方式为GET，此值需要url进行编码, POST 则不需要**。
+
+- 所有需要签名验证的方法都需要传入timestamp参数,用于时间判断，单位为毫秒。超过当前时间5秒会拒绝链接。
+
+- 所有请求参数请按照 API 说明进行参数封装。
+
+- 将封装好参数的 API 请求通过 POST 或 GET 的方式提交到服务器。
+
+- 网站处理请求，并返回相应的 JSON 格式结果。
+
+- 请求出现的错误信息，请参考 **错误代码**。
+
+- 请使用 **https** 请求。
+
+- 限制频率（行情接口1秒1次，交易接口1秒30次）。
+
+- **请求示例中的接口调用方法，请将Code中demo下的 apiUtils-1.0-SNAPSHOT.jar 下载，进行使用**。
+</details>
+
+<details>
+<summary> 响应参数说明：</summary>
 
 | 参数名称  |  类型  |                          说明                                      |
 |----------|--------|-------------------------------------------------------------------|
@@ -13,53 +45,158 @@ https://api.fubt.co
 
  **```symbol```** 规则：
 基础币种+计价币种。如```BTC/USDT```，```symbol``` 为 **```btcusdt```**；```ETH/BTC```， ```symbol``` 为 **```ethbtc```**。请知晓！
+
+**以下所有有关请求参数、响应示例中涉及的数据都是测试用的，仅供参考！**
+</details>
+
 # 接口列表
-| 所属模块 | 请求地址                     | http访问类型 | 描述                           | 是否需要验签 |
-|------------|------------------------------|--------------|--------------------------------|--------------|
-| 市场行情 | [/market/kline](#get-marketkline-获得指定交易对的k线数据) | GET| 获得指定交易对的K线数据| N |
-| 市场行情 | [/market/tickers](#get-markettickers-获得全部交易对的信息)| GET| 获得全部交易对的信息| N|
-| 市场行情 | [/market/ticker](#get--marketticker-获得指定交易对的信息)| GET| 获得指定交易对的信息 | N  |
-| 市场行情 | [/market/trade](#get-markettrade-获得指定交易对的历史成交数据)| GET | 获得指定交易对的历史成交数据 | N |
-| 市场行情 | [/market/depth](#get--marketdepth-获得指定交易对深度数据)| GET| 获得指定交易对深度数据 | N |
-| 市场行情 | [/market/tradeInfo](#get--markettradeinfo-获得全部交易对计价单位和小数位)| GET| 获得全部交易对计价单位和小数位 | N |
-| 币币交易 | [/order/batchCancel](#post-orderbatchcancel-按委单id批量撤单)| POST | 按委单ID批量撤单| Y |
-| 币币交易 | [/order/batchCancelOpenOrders](#post-orderbatchcancelopenorders-按条件批量撤单) | POST | 按条件批量撤单 | Y  |
-| 币币交易 | [/order/matchResults **(已废弃)**](#get-ordermatchresults-查询用户当前成交历史成交)| GET  | 查询用户当前成交、历史成交 | N  |
-| 币币交易 | [/order/openOrders](#get-orderopenorders-查询用户当前未成交订单)  | GET | 查询用户当前未成交订单 | N |
-| 币币交易 | [/order/cancelEntrust](#post-ordercancelentrust-按order-id撤销一个订单)| POST | 按order-id撤销一个订单| Y  |
-| 币币交易 | [/order/saveEntrust](#post-ordersaveentrust-下单) | POST | 下单| Y |
-| 币币交易 | [/order/queryMyEntrust](#get-orderquerymyentrust-查询我的委单)| GET| 查询我得委单 | N |
-| 币币交易 | [/order/queryMyHisEntrust](#get-orderquerymyhisentrust-查询我的历史订单)| GET  | 查询我的历史订单 | N |
-| 币币交易 | [/order/queryMyEntrustOrder](#get--orderquerymyentrustorder-成交明细)| GET | 委单成交明细 | N |
-| 币币交易 | [/order/ /queryOrderById](#get-orderqueryorderbyid-根据ID查询委单)| GET | 根据ID查询委单 | N |
-| 充提币   | [/dw/addWithdraw ](#post-dwaddwithdraw-新增申请提币)| POST | 新增申请提币 | Y  |
-| 充提币   | [/dw/cancelWithdraw ](#post-dwcancelwithdraw-撤销提币) | POST | 撤销提币   | Y |
-| 充提币   | [/dw/queryWithdrawRecording](#get-dwquerywithdrawrecording-查询用户充提记录) | GET | 查询用户充提记录 | N   |
-| 基础信息 | [/personal/getUserFinanceList](#get-personalgetuserfinancelist-用户资产查询) | GET | 用户资产查询  | N  |
-| 基础信息 | [/coin/enabled](#get-coinenabled-获取币种信息列表) | GET | 获取币种信息列表  | N |
-| 基础信息 | [/coin/exchange](#get-coinexchange-获取所查货币的最新汇率) | GET | 获取所查货币的最新汇率  | N |
-## 市场行情
-#### GET /market/kline 获得指定交易对的K线数据
+
+## 基础
+
+<details>
+<summary>  GET  /coin/enabled 获取币种信息列表 </summary>
+
+* 是否需要验签：N
+
+* 无请求参数
+
+* 响应参数: 
+
+```
+data:[币种名称]
+```
+
+* 请求示例
+
+```
+  String url = "https://api.fubt.co/coin/enabled";
+  String param = "accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+
+```
+
+* 响应示例
+```
+{
+    "status": "success",
+    "message": null,
+    "data": [
+        "fbt",
+        "btc",
+        "fuc",
+        "eth",
+        "usdt"
+    ]
+}
+```
+</details>
+
+
+<details>
+<summary>  GET  /coin/exchange 汇率折算 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-|    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
-|  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
-|  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
-
-
+| shortName| true     | string   |  CNY   | USD:美元  KRW:韩元  JPY:日元  VND:越南盾  |  
 
 * 响应参数：
+"BTC":"68191.28" 表示BTC的价格为68191.28
+
+* 请求示例
 ```
-data: [
-    [
-      最高价,开盘价,最低价,收盘价,成交量,时间戳
+  String url = "https://api.fubt.co/coin/exchange";
+  String param = "shortName="+"CNY"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+    "status": "success",
+    "message": null,
+    "data": {
+        "BTC":"68191.28",
+        "ETH":"1453.42",
+        "FBT":"1",
+        "USDT":"6.9905"
+    }
+}
+
+```
+</details>
+
+
+## 行情
+
+<details>
+<summary> GET  /market/tradeInfo 获得全部交易对计价单位和小数位 </summary>
+
+* 是否需要验签：N
+
+* 无请求参数
+
+* 响应参数：
+
+|  参数名称  |    类型    |  描述      |
+|-----------|----------|------------|
+| symbol         | string | 交易对名称 |
+| baseCurrency   | string | 基础币种 |
+| quoteCurrency  | string | 计价币种 |
+| pricePrecision | number | 价格小数位 |
+| countPrescision| number | 数量小数位 |
+
+* 请求示例
+```
+  String url = "https://api.fubt.co/market/tradeInfo";
+  String param = "accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+    "status": "success",
+    "message": null,
+    "data": [
+        {
+            "symbol": "usdt_fbt",
+            "baseCurrency": "usdt",
+            "quoteCurrency": "fbt",
+            "pricePrecision": 4,
+            "countPrescision": 2
+        },
+        {
+            "symbol": "btc_fbt",
+            "baseCurrency": "btc",
+            "quoteCurrency": "fbt",
+            "pricePrecision": 2,
+            "countPrescision": 4
+        },
+        {
+            "symbol": "btc_usdt",
+            "baseCurrency": "btc",
+            "quoteCurrency": "usdt",
+            "pricePrecision": 2,
+            "countPrescision": 6
+        }
     ]
+}
 ```
-#### GET /market/tickers 获得全部交易对的信息
-* 无必填请求参数
-* 响应参数
+</details>
+
+
+<details>
+<summary> GET  /market/tickers 获得全部交易对的信息 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：无
+
+* 响应数据
 
 |  参数名称   |    类型  |                  描述                                           |
 |------------|----------|----------------------------------------------------------------|
@@ -73,28 +210,55 @@ data: [
 | chg        | number   |  涨跌       |
 | vol24hour  | number   | 24小时成交量 |
 
-* 响应json:
+
+* 请求示例
 ```
-data: [
-    {
-      "tradeName": "交易对名称",
-      "buy": 买一价格,
-      "sell": 卖一价格,
-      "high": 最高价,
-      "low": 最低价,
-      "last": 最新价,
-      "open": 开盘价,
-      "chg": 涨跌,
-      "vol24hour": 24小时成交量
-    }]
+  String url = "https://api.fubt.co/market/tickers";
+  String param = "accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+  
 ```
-#### GET  /market/ticker 获得指定交易对的信息
-* 请求数据：
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": [{
+		"tradeName": "fucfbt",
+		"buy": 1.9000,
+		"sell": 2.0000,
+		"high": 1.0000,
+		"low": 1.0000,
+		"last": 1.0000,
+		"open": 1.0000,
+		"chg": 0,
+		"vol24hour":0
+	},{
+		"tradeName": "btcusdt",
+		"buy": 10096.310000000000000000,
+		"sell": 10099.010000000000000000,
+		"high": 10571.49,
+		"low": 9908.81,
+		"last": 10099.03,
+		"open": 10099.03,
+		"chg": 0,
+		"vol24hour": 0 
+	}]
+}
+```
+</details>
+
+
+<details>
+<summary> GET  /market/ticker 获得指定交易对的信息 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |-----------|---------|------------|------|------------------------------------|
 |  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
-
 
 * 响应数据：
 
@@ -110,49 +274,39 @@ data: [
 | chg       | number   |  涨跌       |
 | vol24hour | number   | 24小时成交量 |
 
-* 响应json:
+* 请求示例
 ```
-data: [
-    {
-      "tradeName": "交易对名称",
-      "buy": 买一价格,
-      "sell": 卖一价格,
-      "high": 最高价,
-      "low": 最低价,
-      "last": 最新价,
-      "open": 开盘价,
-      "chg": 涨跌,
-      "vol24hour": 24小时成交量
-    }]
+  String url = "https://api.fubt.co/market/ticker";
+  String param ="symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
 ```
-#### GET /market/trade 获得指定交易对的历史成交数据
 
-* 请求参数：
-
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
-|------------|----------|----------|--------|-------------------------------------|
-|  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
-
-* 响应参数：
-
-|  参数名称  |    类型    |  描述      |
-|-----------|----------|------------|
-|  price    | number    | 成交价格   |
-|  amount   | number    | 成交数量   |
-|  direction| string    | 成交方向(BUY,SELL) |
-|  time     | number    | 时间戳 |
-
-* 响应json:
+* 响应示例
 ```
-"data": [
-    {
-      "price": 成交价格,
-      "amount": 成交数量,
-      "direction": 成交方向,
-      "time": 时间戳
-    }]
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"tradeName": "btcusdt",
+		"buy": 10096.310000000000000000,
+		"sell": 10099.010000000000000000,
+		"high": 10571.49,
+		"low": 9908.81,
+		"last": 10099.03,
+		"open": 10099.03,
+		"chg": 0,
+		"vol24hour": 0
+	}
+}
 ```
-#### GET  /market/depth 获得指定交易对深度数据
+</details>
+
+
+<details>
+<summary> GET  /market/depth 获得指定交易对深度数据 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -171,61 +325,311 @@ data: [
 | price     | number    | 价格       |
 | amount    | number    | 数量       |
 
-* 响应json:
+* 请求示例
 ```
-"data": {
-    "buy": [
-      {
-        "price": 价格,
-        "amount": 数量
-      }
-    ],
-    "sell": [
-      {
-        "price": 价格,
-        "amount": 数量
-      }
-    ]
+  String url = "https://api.fubt.co/market/depth";
+  String param = "symbol="+"BTCUSDT"+"&step="+"STEP1"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
 ```
-#### GET  /market/tradeInfo 获得全部交易对计价单位和小数位
-* 无请求参数
+
+* 响应示例
+```
+{
+    "status": "success",
+	"message": null,
+        "data": {
+        "buy": [
+          {
+            "price": 10093.81,
+            "amount": 0.002000
+          }, {
+            "price": 10093.37,
+            "amount": 0.200000
+          }, {
+            "price": 10093.33,
+            "amount": 0.000900
+          },...],
+        "sell": [
+          {
+            "price": 10099.01,
+            "amount": 0.008959
+          }, {
+            "price": 10099.03,
+            "amount": 0.014887
+          },...]
+     }
+}
+```
+</details>
+
+
+<details>
+<summary> GET  /market/trade 获得指定交易对的历史成交数据 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|------------|----------|----------|--------|-------------------------------------|
+|  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
+
 * 响应参数：
 
 |  参数名称  |    类型    |  描述      |
 |-----------|----------|------------|
-| symbol         | string | 交易对名称 |
-| baseCurrency   | string | 基础币种 |
-| quoteCurrency  | string | 计价币种 |
-| pricePrecision | number | 价格小数位 |
-| countPrescision| number | 数量小数位 |
+|  price    | number    | 成交价格   |
+|  amount   | number    | 成交数量   |
+|  direction| string    | 成交方向(BUY,SELL) |
+|  time     | number    | 时间戳 |
 
-* 响应json:
+* 请求示例
+```
+  String url = "https://api.fubt.co/market/trade";
+  String param = "symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
 
+* 响应示例
 ```
-"data": [
-    {
-      "symbol": "交易对名称(btcusdt)",
-      "baseCurrency": "基础币种(btc)",
-      "quoteCurrency": "计价币种(usdt)",
-      "pricePrecision": 价格小数位,
-      "countPrescision": 数量小数位
-    }
-  ]
+{
+	"status": "success",
+	"message": null,
+	"data": [{
+		"price": 10099.03,
+		"amount": 0.005050,
+		"direction": "BUY",
+		"time": 1566522602821
+	},{
+		"price": 10096.84,
+		"amount": 0.002790,
+		"direction": "BUY",
+		"time": 1566522599486
+	},...]
+}
 ```
-# 币币交易
-####  POST /order/batchCancel 按委单ID批量撤单
+</details>
+
+
+<details>
+<summary> GET  /market/kline 获得指定交易对的K线数据 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-| ids       | true      | array[number] |   | 单次不超过50个委单id    |
+|    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
+|  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
+|  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
+
+* 响应参数：
+```
+data: [
+    [
+      最高价,开盘价,最低价,收盘价,成交量,时间戳
+    ]
+```
+
+* 请求示例
+```
+  String url = "https://api.fubt.co/market/kline";
+  String param = "symbol="+"BTCUSDT"+"&klineType="+"min"+"&klineStep="+"step0"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": [
+		[10099.03, 10099.03, 10099.03, 10099.03, 0.00, 1566866460000],
+		[10099.03, 10099.03, 10099.03, 10099.03, 0.00, 1566866520000],
+		[10099.03, 10099.03, 10099.03, 10099.03, 0.00, 1566869400000],
+		...
+	]
+}
+```
+</details>
+
+
+## 交易
+
+<details>
+<summary>  GET  /personal/getUserFinanceList 用户资产查询 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| selectType | true     | string   | all    | all：查询用户所有资产 noall：查询用户非0资产  |
+
+* 响应参数：
+
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| coinName   | string   | 币种名称  |
+| total     | string   | 可用余额 |
+| frozen    | string   | 冻结余额 |
+| financing | string   | 理财余额 |
+
+* 请求示例
+```
+  String url = "https://api.fubt.co/getUser/personalFinanceList";
+  String param = "selectType="+"all"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": [{
+		"coinName": "FUC",
+		"total": "94892.6882000001",
+		"frozen": "0.0000000000",
+		"financing": "0.0000000000"
+	}, {
+		"coinName": "FBT",
+		"total": "109466.6865583190",
+		"frozen": "28.5879000000",
+		"financing": "0.0000000000"
+	}]
+}
+```
+</details>
+
+
+<details>
+<summary>  POST  /order/saveEntrust 下单 </summary>
+
+* 是否需要验签：Y
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| count      | true      | number  |        |   委托数量 |
+| matchType  | true      | string  |        | LIMIT:限价单 MARKET:市价单 |
+| payPwd     | true      | string  |        | 交易密码 |
+| price      | false     | number  |        | 委托价格（市价单可为空） |
+| source     | false     | string  |        | 来源 API |
+| symbol     | true      | string  |        | 交易对symbol |
+| type       | true      | string  |        | BUY:买单 SELL：卖单 |
+
+* 响应参数：
+
+|  参数名称  |    类型    |  描述      |
+|------------|-----------|------------|
+| data  |  number   | 委单ID |
+
+* 请求示例
+```
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/order/saveEntrust";
+  jsonObject.put("count",1);
+  jsonObject.put("matchType","MARKET");
+  jsonObject.put("payPwd","121212");
+  jsonObject.put("price",1);
+  jsonObject.put("symbol","FUCFBT");
+  jsonObject.put("type","SELL");
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+```
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": 125110007104
+}
+```
+</details>
+
+
+<details>
+<summary>  POST  /order/cancelEntrust 根据委单id撤销一个订单 </summary>
+
+* 是否需要验签：Y
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| id         |   true   |  string  |        | 委单ID |
 
 * 响应参数： status ：success 为成功，其他为失败
-* 响应json：
+
+* 请求示例
 ```
-status: success
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/order/cancelEntrust";
+  jsonObject.put("id",1233322L);
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
 ```
-#### POST /order/batchCancelOpenOrders 按条件批量撤单
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": null
+}
+```
+</details>
+
+
+<details>
+<summary>  POST  /order/batchCancel 按委单ID批量撤单 </summary>
+
+* 是否需要验签：Y
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| ids       | true      | List<String> |   | 单次不超过50个委单id    |
+
+* 响应参数： status ：success 为成功，其他为失败
+
+* 请求示例
+```
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/order/batchCancel";
+  List<String> list = new ArrayList<>();
+  list.add("233333");
+  list.add("112222");
+  jsonObject.put("ids",list);
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+```
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": null
+}
+```
+</details>
+
+
+<details>
+<summary> POST  /order/batchCancelOpenOrders 按条件批量撤单 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -234,73 +638,108 @@ status: success
 | type   | false | string | BUY:买单 SELL：卖单 |
 
 * 响应参数： status ：success 为成功，其他为失败
-* 响应json：
+
+* 请求示例
 ```
-status: success
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/order/batchCancelOpenOrders";
+  jsonObject.put("symbol","FUCFBT");
+  jsonObject.put("type","BUY");
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
 ```
 
-#### GET /order/matchResults 查询用户当前成交、历史成交
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": null
+}
+```
+</details>
+
+
+<details>
+<summary>  GET  /order/queryOrderById 根据ID查询委单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-| symbol     |   false  | string | 交易对symbol   |
-| type       | false    | string | BUY:买单 SELL：卖单 |
-| startTime |  false    | string | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
-| endTime   | false    | string | 查询结束日期, 日期格式yyyy-MM-dd HH:mm:ss | 
+| orderId    | true     | number   |        | 委单ID |
 
-* 响应数据：
+* 响应参数：
 
-|  参数名称  |    类型    |  描述      |
-|-----------|----------|------------|
-| id       | string | 委单ID |
-| userId   | string  | 用户ID |
-| tradeId  | string | 交易对ID |
-| buyCoinId | string | 买方币种ID |
-| sellCoinId| string | 卖方币种ID |
-| status | string |  状态 （NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
-| type | string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType| string | LIMIT:限价单 MARKET:市价单 |
-| price | string | 委托单价 |
-| count | string | 委托数量 |
-| amount| string | 委托总额 |
-| leftCount | string | 剩余数量 |
-| completeCount | string | 已完成数量 |
-| source | string | 来源 |
-| createTime | string | 创建时间 |
-| fees   | string | 手续费 |  
-| version | string | 版本号（乐观锁标识） |
-| symbol  | string | 交易对symbol  |
-| completePrice | string | 已完成均价 |
-| completeAmount | string | 已完成总额 |
+|  参数名称  | 是否必须 |    类型    |  描述      |
+|------------|----------|----------|------------|
+| id         | true     | string   | 委单ID |
+| userId     | true     | string   | 用户ID |
+| tradeId    | true     | string   | 交易对ID |
+| buyCoinId  | true     | string   | 买方币种ID |
+| sellCoinId | true     | string   | 卖方币种ID|
+| status     | true     | string   | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销）|
+| type       | true     | string   | 委单类型（BUY:买单 SELL：卖单）|
+| matchType  | true     | string    | LIMIT:限价单 MARKET:市价单|
+| price      | true     | string    | 委单价格 |
+| count      | true     | string    | 委单数量 |
+| amount     | true     | string    | 委单金额 |
+| leftCount  | true     | string    | 剩余数量 |
+| completeCount | true  | string    | 成交数量 |
+| completePrice | true  | string    | 成交均价 |
+| completeAmount | true | string    | 成交金额 |
+| source     | true     | string    | 来源 |
+| createTime | true     | string    | 创建时间 |
+| fees       | true     | string    | 手续费 |
+| version    | true     | string    | 版本号 |
+| symbol     | true     | string    | 交易对symbol |
 
-* 响应json：
+* 请求示例
 ```
-"data":  [{
-	"id": 委单ID,
-	"userId": 用户ID,
-	"tradeId": 交易对ID,
-	"buyCoinId": 买方币种ID,
-	"sellCoinId": 卖方币种ID,
-	"status": 状态,
-	"type": 委单交易类型,
-	"matchType": 委单类型,
-	"price": 委托单价,
-	"count": 委托数量,
-	"amount": 委托总额,
-	"leftCount": 剩余数量,
-	"completeCount": 已完成数量,
-	"source": 来源,
-	"createTime": 创建时间,
-        "fees": 手续费,
-	"version": 版本号,
-	"symbol": "btcfbt",
-	"typeName": "买单",
-	"completePrice": 已完成均价,
-	"completeAmount": 已完成总额
-	}]
+  String url = "https://api.fubt.co/order/queryOrderById";
+  String param = "orderId="+2333211L+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
 ```
-#### GET /order/openOrders 查询用户当前未成交订单 
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"id": "3494858571886",
+		"userId": 33175215197,
+		"tradeId": 3289139055,
+		"buyCoinId": 49272581,
+		"sellCoinId": 4927246,
+		"status": "NO-TRADE",
+		"type": "BUY",
+		"matchType": "LIMIT",
+		"price": 0.8500000000,
+		"count": 1.0000000000,
+		"amount": 0.8500000000,
+		"leftCount": 1.0000000000,
+		"completeCount": 0.1000000000,
+		"completePrice": 0.1000000000,
+		"completeAmount": 100.0000000000,
+		"createTime": "2019-08-23T01:32:01.231+0000",
+		"symbol": "fucfbt",
+		"fees": 0.100000000,
+		"version": 1
+	}
+}
+```
+</details>
+
+
+<details>
+<summary> GET  /order/openOrders 查询用户当前未成交订单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -333,69 +772,49 @@ status: success
 | version    |  string  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
-* 响应json:
+* 请求示例
 ```
-data:  [{
-	"id": 委单ID,
-	"userId": 用户ID,
-	"tradeId": 交易对ID,
-	"buyCoinId": 买方币种ID,
-	"sellCoinId": 卖方币种ID,
-	"status": 状态,
-	"type": 交易类型,
-	"matchType": 委单类型,
-	"price": 委单单价,
-	"count": 委单数量,
-	"amount": 委单总价,
-	"leftCount": 剩余数量,
-	"completeCount": 完成数量,
-	"source": 来源,
-	"createTime": 创建时间,
-        "fees": 手续费,
-	"version": 版本,
-	"completePrice": 已成交均价,
-	"completeAmount": 成交总额,
-        "symbol":交易对symbol
-}]
-```
-####  POST /order/cancelEntrust 按order-id撤销一个订单
-* 请求参数：
-
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| id         |   true   |  string  |        | 委单ID |
-
-* 响应参数： status ：success 为成功，其他为失败
-* 响应json：
-```
-status: success
+  String url = "https://api.fubt.co/order/openOrders";
+  String param = "symbol="+"FUCFBT"+"&type="+"BUY"+"&accessKey="+ACCESS_KEY;//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
 ```
 
-#### POST /order/saveEntrust 下单
-* 请求参数：
-
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| count      | true      | number  |        |   委托数量 |
-| matchType  | true      | string  |        | LIMIT:限价单 MARKET:市价单 |
-| payPwd     | true      | string  |        | 交易密码 |
-| price      | false     | number  |        | 委托价格（市价单可为空） |
-| source     | false     | string  |        | 来源 API |
-| symbol     | true      | string  |        | 交易对symbol |
-| type       | true      | string  |        | BUY:买单 SELL：卖单 |
-
-* 响应参数：
-
-|  参数名称  |    类型    |  描述      |
-|------------|-----------|------------|
-| data  |  number   | 委单ID |
-
-* 响应json:
+* 响应示例
 ```
-data:  委单ID
+{
+	"status": "success",
+	"message": null,
+	"data": [{
+		"id": "7541238",
+		"userId": 8742316,
+		"tradeId": 9852347,
+		"buyCoinId": 2564897,
+		"sellCoinId": 3546987,
+		"status": "NO-TRADE",
+		"type": "BUY",
+		"matchType": "LIMIT",
+		"price": 0.8500000000,
+		"count": 1.0000000000,
+		"amount": 0.8500000000,
+		"leftCount": 1.0000000000,
+		"completeCount": 0.0000000000,
+		"completePrice": 0.0000000000,
+		"completeAmount": 0.0000000000,
+		"createTime": "2019-08-23T01:32:01.231+0000,
+		"symbol": "fucfbt",
+		"fees": 0.0000000000,
+		"version": 1
+	}]
+}
 ```
+</details>
 
-#### GET /order/queryMyEntrust 查询我的委单
+
+<details>
+<summary>  GET  /order/queryMyEntrust 查询我的委单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -412,6 +831,10 @@ data:  委单ID
 
 |  参数名称  |    类型    |  描述      |
 |------------|----------|------------|
+| pageNum     |  number  | 当前页 |
+| pageSize     |  number  | 当前页面条数 |
+| total     |  number  | 总条数 |
+| pages     |  number  | 总页数 |
 | id         |  string  | 委单ID |
 | userId     |  string  | 用户ID |
 | tradeId    |  string  | 交易对ID |
@@ -427,44 +850,58 @@ data:  委单ID
 | completeCount |  string  | 完成数量 |
 | completePrice |  string  | 已成交均价 |
 | completeAmount|  string  | 成交总额 |
-| source     |  string  | 来源  |
 | createTime |  string  | 创建时间 |
 | fees       |  string  | 手续费   |
 | version    |  string  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
+* 请求示例
+```
+  String url = "https://api.fubt.co/order/queryMyEntrust";
+  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
 * 响应json:
 ```
-data:  {
-       "pageNum": 当前页,
-	"pageSize": 当前页面条数,
-	"total": 总条数,
-	"pages": 总页数,
-        "list":[{
-	        "id": 委单ID,
-	        "userId": 用户ID,
-	       "tradeId": 交易对ID,
-       	       "buyCoinId": 买方币种ID,
-	       "sellCoinId": 卖方币种ID,
-	       "status": 状态,
-	       "type": 交易类型,
-	       "matchType": 委单类型,
-       	       "price": 委单单价,
-	       "count": 委单数量,
-	       "amount": 委单总价,
-	       "leftCount": 剩余数量,
-	       "completeCount": 完成数量,
-	       "source": 来源,
-	       "createTime": 创建时间,
-               "fees": 手续费,
-	       "version": 版本,
-	       "completePrice": 已成交均价,
-	       "completeAmount": 成交总额,
-               "symbol":交易对symbol
-              }]
-}
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"pageNum": 1,
+		"pageSize": 10,
+		"total": 1,
+		"pages": 1,
+		"list": [{
+			"id": "8745269",
+			"userId": 3654187,
+			"tradeId": 1235894,
+			"buyCoinId": 7432568,
+			"sellCoinId": 6985413,
+			"status": "NO-TRADE",
+			"type": "BUY",
+			"matchType": "LIMIT",
+			"price": 0.8500000000,
+			"count": 1.0000000000,
+			"amount": 0.8500000000,
+			"leftCount": 1.0000000000,
+			"completeCount": 0.0000000000,
+			"completePrice": 0.0000000000,
+			"completeAmount": 0.0000000000,
+			"createTime": "2019-08-23T01:32:01.231+0000",
+			"symbol": "fucfbt",
+			"fees": 0.0000000000,
+			"version": 1
+		}]
 ```
-#### GET /order/queryMyHisEntrust 查询我的历史订单
+</details>
+
+
+<details>
+<summary>  GET  /order/queryMyHisEntrust 查询我的历史订单 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -482,6 +919,10 @@ data:  {
 
 |  参数名称  |    类型    |  描述      |
 |------------|----------|------------|
+| pageNum     |  number  | 当前页 |
+| pageSize     |  number  | 当前页面条数 |
+| total     |  number  | 总条数 |
+| pages     |  number  | 总页数 |
 | id         |  string  | 委单ID |
 | userId     |  string  | 用户ID |
 | tradeId    |  string  | 交易对ID |
@@ -497,44 +938,80 @@ data:  {
 | completeCount |  string  | 完成数量 |
 | completePrice |  string  | 已成交均价 |
 | completeAmount|  string  | 成交总额 |
-| source     |  string  | 来源  |
 | createTime  |  string  | 创建时间 |
 | fees       |  string  | 手续费   |
 | version    |  string  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
+* 请求示例
+```
+  String url = "https://api.fubt.co/order/queryMyHisEntrust";
+  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
 * 响应json:
 ```
-data:  {
-       "pageNum": 当前页,
-	"pageSize": 当前页面条数,
-	"total": 总条数,
-	"pages": 总页数,
-        "list":[{
-	        "id": 委单ID,
-	        "userId": 用户ID,
-	        "tradeId": 交易对ID,
-	        "buyCoinId": 买方币种ID,
-	        "sellCoinId": 卖方币种ID,
-	        "status": 状态,
-	        "type": 交易类型,
-	        "matchType": 委单类型,
-	        "price": 委单单价,
-	        "count": 委单数量,
-	        "amount": 委单总价,
-	        "leftCount": 剩余数量,
-	        "completeCount": 完成数量,
-	        "source": 来源,
-	        "createTime": 创建时间,
-                "fees": 手续费,
-	        "version": 版本,
-	        "completePrice": 已成交均价,
-	        "completeAmount": 成交总额,
-                "symbol":交易对symbol
-              }]
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"pageNum": 1,
+		"pageSize": 10,
+		"total": 2,
+		"pages": 1,
+		"list": [{
+			"id": "32615874",
+			"userId": 2589631,
+			"tradeId": 7532694,
+			"buyCoinId": 1238564,
+			"sellCoinId": 7452369,
+			"status": "COMPLE-TRADE",
+			"type": "BUY",
+			"matchType": "MARKET",
+			"price": 2.0,
+			"count": 0.5,
+			"amount": 1.0,
+			"leftCount": 0.0,
+			"completeCount": 0.5,
+			"completePrice": 2.0,
+			"completeAmount": 1.0,
+			"createTime": "2019-08-27T01:49:54.491+0000",
+			"symbol": "fucfbt",
+			"fees": 0.0,
+			"version": 51
+		}, {
+			"id": "5690731",
+			"userId": 9876565,
+			"tradeId": 2332111,
+			"buyCoinId": 1235432,
+			"sellCoinId": 1211290,
+			"status": "WITHDRAWN",
+			"type": "SELL",
+			"matchType": "LIMIT",
+			"price": 2.0,
+			"count": 1.0,
+			"amount": 2.0,
+			"leftCount": 1.0,
+			"completeCount": 0.0,
+			"completePrice": 0.0,
+			"completeAmount": 0.0,
+			"createTime": "2019-08-12T09:01:11.092+0000",
+			"symbol": "fucfbt",
+			"fees": 0.0,
+			"version": 2
+		}]
+	}
 }
 ```
-#### GET  /order/queryMyEntrustOrder 成交明细 
+</details>
+
+
+<details>
+<summary>  GET  /order/queryMyEntrustOrder 成交明细 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -551,6 +1028,10 @@ data:  {
 
 |  参数名称   |    类型    |  描述      |
 |------------|----------|------------|
+| pageNum     |  number  | 当前页 |
+| pageSize     |  number  | 当前页面条数 |
+| total     |  number  | 总条数 |
+| pages     |  number  | 总页数 |
 | id         | string   | 成交明细ID  |
 | entrustId  | string   | 委单ID  |
 | type        | string   | 委单类型（BUY:买单 SELL：卖单） |
@@ -565,89 +1046,156 @@ data:  {
 | fees       | string   | 手续费   |
 | createTime | string   | 成交时间  |
 
+* 请求示例
+```
+  String url = "https://api.fubt.co/order/queryMyEntrustOrder";
+  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
 * 响应json:
 ```
-data:  {
-       "pageNum": 当前页,
-	"pageSize": 当前页面条数,
-	"total": 总条数,
-	"pages": 总页数,
-        "list":[{
-               "entrustId":委单ID,
-               "type" :交易类型,
-               "tradeId" : 交易对ID,
-               "buyCoinId" :买方币种ID,
-               "sellCoinId" : 卖方币种ID,
-               "symbol" : 交易对symbol,
-               "matchType" : 委单类型 LIMIT:限价单 MARKET:市价单
-               "price" :成交单价,
-               "count" : 成交数量,
-               "amount" :成交总额,
-               "fees" :手续费
-               }]
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"pageNum": 1,
+		"pageSize": 10,
+		"total": 135,
+		"pages": 14,
+		"list": [{
+			"id": 2111333,
+			"entrustId": "2134566",
+			"type": "BUY",
+			"tradeId": 6553977,
+			"buyCoinId": 6544367,
+			"sellCoinId": 4327866,
+			"symbol": "fucfbt",
+			"matchType": "MARKET",
+			"price": 2.0,
+			"count": 0.01,
+			"amount": 0.02,
+			"fees": 0.0,
+			"createTime": "2019-08-27T01:50:17.594+0000"
+		}, {
+			"id": 2344443,
+			"entrustId": "6754321",
+			"type": "BUY",
+			"tradeId": 2345686,
+			"buyCoinId": 1236754,
+			"sellCoinId": 7865431,
+			"symbol": "fucfbt",
+			"matchType": "MARKET",
+			"price": 2.0,
+			"count": 0.01,
+			"amount": 0.02,
+			"fees": 0.0,
+			"createTime": "2019-08-27T01:50:17.237+0000"
+		},{
+			"id": 2322111,
+			"entrustId": "1222221",
+			"type": "BUY",
+			"tradeId": 1223564,
+			"buyCoinId": 2316754,
+			"sellCoinId": 1234397,
+			"symbol": "fucfbt",
+			"matchType": "MARKET",
+			"price": 2.0,
+			"count": 0.01,
+			"amount": 0.02,
+			"fees": 0.0,
+			"createTime": "2019-08-27T01:50:15.624+0000"
+		},...]
+	}
 }
 ```
-#### GET /order/queryOrderById 根据ID查询委单
+</details>
+
+
+## 冲提
+
+<details>
+<summary>  POST  /dw/addWithdraw 新增申请提币 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
-| orderId    | true     | number   |        | 委单ID |
-
-* 响应参数：
-
-|  参数名称  | 是否必须 |    类型    |  描述      |
-|------------|----------|----------|------------|
-| id         | true     | string   | 委单ID |
-| userId     | true     | string   | 用户ID |
-| tradeId    | true     | string   | 交易对ID |
-| buyCoinId  | true     | string   | 买方币种ID |
-| sellCoinId | true     | string   | 卖方币种ID|
-| status     | true     | string   | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销）|
-| type       | true     | string   | 委单类型（BUY:买单 SELL：卖单）|
-| matchType  | true     | string    | LIMIT:限价单 MARKET:市价单|
-| price      | true     | string    | 委单价格 |
-| count      | true     | string    | 委单数量 |
-| amount     | true     | string    | 委单金额 |
-| leftCount  | true     | string    | 剩余数量 |
-| completeCount | true  | string    | 成交数量 |
-| completePrice | true  | string    | 成交均价 |
-| completeAmount | true | string    | 成交金额 |
-| source     | true     | string    | 来源 |
-| createTime | true     | string    | 创建数量 |
-| fees       | true     | string    | 手续费 |
-| version    | true     | string    | 版本号 |
-| symbol     | true     | string    | 交易对symbol |
-
-
-#### POST /dw/addWithdraw 新增申请提币
-* 请求参数：
-
-|  参数名称  |  是否必须 |   类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| coinName   |  true   |string   |        | 币种名称（btc...） |
-| withdrawAddress|  true  | string   |        | 提币地址   |
-| amount     |  true  |string   |        | 提币数量|    
-| networkFees| true  |string   |        | 手续费 |
-| remark     | false  |string   |        | 提币标签 |
+| coinName   | true   |string   |        | 币种名称（btc...） |
+| withdrawAddress | true   |string   |        | 提币地址   |
+| amount     | true   |string   |        | 提币数量|    
+| networkFees| true   |string   |        | 手续费 |
+| remark      | false   |string   |        | 提币标签 |
 
 * 响应参数： status ：success 为成功，其他为失败
-* 响应json：
+
+* 请求示例
 ```
-status: success
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/dw/addWithdraw";
+  jsonObject.put("coinName","btc");
+  jsonObject.put("withdrawAddress","arrW$21wqqqweee_8776@sss");
+  jsonObject.put("amount","1");
+  jsonObject.put("networkFees","0.2");
+  jsonObject.put("remark","wqq");
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+
 ```
-#### POST /dw/cancelWithdraw 撤销提币
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": null
+}
+```
+</details>
+
+
+<details>
+<summary>  POST  /dw/cancelWithdraw 撤销提币 </summary>
+
+* 是否需要验签：Y
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 | id         | true     | number   |        | 用户提币ID |
+
 * 响应参数： status ：success 为成功，其他为失败
-* 响应json：
+
+* 请求示例
 ```
-status: success
+  JSONObject jsonObject = new JSONObject();
+  String url = "https://api.fubt.co/dw/cancelWithdraw";
+  jsonObject.put("id",335852324289249280L);
+  jsonObject.put("timestamp", System.currentTimeMillis() + "");
+  jsonObject.put("accessKey",ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
 ```
-#### GET /dw/queryWithdrawRecording 查询用户充提记录
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": null
+}
+```
+</details>
+
+
+<details>
+<summary>  GET  /dw/queryWithdrawRecording 查询用户充提记录 </summary>
+
+* 是否需要验签：N
+
 * 请求参数：
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
@@ -680,78 +1228,59 @@ status: success
 | updateTime | string   | 最后修改时间 |
 | coinName   | string   |  币种名称  |
 
-* 响应json：
+* 请求示例
 ```
-data:{
-    "id": 充提记录ID,
-    "userId": 用户ID,
-    "coinId": 币种ID,
-    "type": 交易类型 RECHARGE:充值 WITHDRAW:提现,
-    "status":状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核,
-    "amount": 数量,
-    "networkFees": 手续费,
-    "withdrawAddress": 提币地址,
-    "rechargeAddress": 充值地址,
-    "source": 来源,
-    "hash": 交易哈希,
-    "successCount": 成功确认数,
-    "confirmationCount": 确认数,
-    "createTime": 创建时间,
-    "updateTime": 最后修改时间,
-    "coinName": 币种名称,
+  String url = "https://api.fubt.co/dw/queryWithdrawRecording";
+  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表：此接口中的交易对参数为coinName而不是symbol）
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+	"status": "success",
+	"message": null,
+	"data": {
+		"pageNum": 1,
+		"pageSize": 10,
+		"total": 9,
+		"pages": 1,
+		"list": [{
+			"id": 1100233,
+			"userId": 1123333,
+			"coinId": 3333222,
+			"type": "WITHDRAW",
+			"status": "WITHDRAW-SUCCESS",
+			"amount": "200.0000000000",
+			"networkFees": "1.0000000000",
+			"withdrawAddress": "1KvRTHtH8Ftxus8aVetyyrreSaaaaa",
+			"rechargeAddress": null,
+			"source": "web",
+			"hash": null,
+			"successCount": null,
+			"confirmationCount": null,
+			"createTime": "2019-07-26 16:47:40",
+			"updateTime": "2019-07-26 16:48:16",
+			"coinName": "USDT"
+		},{
+			"id": 1211111,
+			"userId": 1222222,
+			"coinId": 3333322,
+			"type": "RECHARGE",
+			"status": "RECHARGE-SUCCESS",
+			"amount": "80.0000000000",
+			"networkFees": null,
+			"withdrawAddress": null,
+			"rechargeAddress": "1KvRTHtH8Ftxus8aVetyyrreSaaaaasRAaa",
+			"source": "web",
+			"hash": null,
+			"successCount": null,
+			"confirmationCount": null,
+			"createTime": "2019-07-16 11:19:53",
+			"updateTime": "2019-07-16 11:19:53",
+			"coinName": "FUC"
+		},...]
+	}
 }
 ```
-## 基础信息
-#### GET /personal/getUserFinanceList 用户资产查询
-* 请求参数：
-
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| selectType | true     | string   | all    | all：查询用户所有资产 noall：查询用户非0资产  |
-
-* 响应参数：
-
-|  参数名称  |    类型    |  描述      |
-|------------|----------|------------|
-| coinName   | string   | 币种名称  |
-| total     | string   | 可用余额 |
-| frozen    | string   | 冻结余额 |
-| financing | string   | 理财余额 |
-
-* 响应json：
-```
-data:{
-    "coinName": 币种名称,
-    "total": 可用余额,
-    "frozen": 冻结余额,
-    "financing": 理财余额
-
-}
-```
-
-#### GET /coin/enabled 获取币种信息列表
-* 无请求参数
-* 响应参数: 
-```
-data:[大写币种名称]
-```
-
-#### GET /coin/exchange 汇率折算
-* 请求参数：
-
-|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
-|------------|----------|----------|--------|----------------------------------------------------------------|
-| shortName| true     | string   |  CNY   | USD:美元  KRW:韩元  JPY:日元  VND:越南盾  |  
-
-* 响应参数：
-"BTC":"68191.28" 表示BTC的价格为68191.28
-* 响应json：
-```
-data:{
-    "BTC":"68191.28",
-    "ETH":"1453.42",
-    "FBT":"1",
-    "USDT":"6.9905"
-
-}
-```
+</details>
