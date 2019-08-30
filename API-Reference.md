@@ -531,7 +531,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/order/saveEntrust";
+  String url = "https://api.fubt.co/v1/order/saveEntrust";
   jsonObject.put("count",1);
   jsonObject.put("matchType","MARKET");
   jsonObject.put("payPwd","121212");
@@ -604,7 +604,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/order/batchCancel";
+  String url = "https://api.fubt.co/v1/order/batchCancel";
   List<String> list = new ArrayList<>();
   list.add("233333");
   list.add("112222");
