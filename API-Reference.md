@@ -2,7 +2,7 @@
 
 接口请求基础地址： 
 ```
-https://api.fubt.co 
+https://api.fubt.co/v1 
 ```
 <details> 
 <summary> 请求说明：</summary>
@@ -69,7 +69,7 @@ data:[币种名称]
 * 请求示例
 
 ```
-  String url = "https://api.fubt.co/coin/enabled";
+  String url = "https://api.fubt.co/v1/coin/enabled";
   String param = "accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 
@@ -108,7 +108,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/coin/exchange";
+  String url = "https://api.fubt.co/v1/coin/exchange";
   String param = "shortName="+"CNY"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -151,7 +151,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/tradeInfo";
+  String url = "https://api.fubt.co/v1/market/tradeInfo";
   String param = "accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -213,7 +213,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/tickers";
+  String url = "https://api.fubt.co/v1/market/tickers";
   String param = "accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
   
@@ -276,7 +276,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/ticker";
+  String url = "https://api.fubt.co/v1/market/ticker";
   String param ="symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -327,7 +327,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/depth";
+  String url = "https://api.fubt.co/v1/market/depth";
   String param = "symbol="+"BTCUSDT"+"&step="+"STEP1"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -385,7 +385,7 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/trade";
+  String url = "https://api.fubt.co/v1/market/trade";
   String param = "symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -434,7 +434,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/market/kline";
+  String url = "https://api.fubt.co/v1/market/kline";
   String param = "symbol="+"BTCUSDT"+"&klineType="+"min"+"&klineStep="+"step0"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -479,7 +479,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/getUser/personalFinanceList";
+  String url = "https://api.fubt.co/v1/getUser/personalFinanceList";
   String param = "selectType="+"all"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -570,7 +570,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/order/cancelEntrust";
+  String url = "https://api.fubt.co/v1/order/cancelEntrust";
   jsonObject.put("id",1233322L);
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
   jsonObject.put("accessKey",ACCESS_KEY.trim());
@@ -642,7 +642,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/order/batchCancelOpenOrders";
+  String url = "https://api.fubt.co/v1/order/batchCancelOpenOrders";
   jsonObject.put("symbol","FUCFBT");
   jsonObject.put("type","BUY");
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
@@ -699,7 +699,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/order/queryOrderById";
+  String url = "https://api.fubt.co/v1/order/queryOrderById";
   String param = "orderId="+2333211L+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -774,7 +774,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/order/openOrders";
+  String url = "https://api.fubt.co/v1/order/openOrders";
   String param = "symbol="+"FUCFBT"+"&type="+"BUY"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -857,7 +857,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/order/queryMyEntrust";
+  String url = "https://api.fubt.co/v1/order/queryMyEntrust";
   String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -945,7 +945,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/order/queryMyHisEntrust";
+  String url = "https://api.fubt.co/v1/order/queryMyHisEntrust";
   String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -1048,7 +1048,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/order/queryMyEntrustOrder";
+  String url = "https://api.fubt.co/v1/order/queryMyEntrustOrder";
   String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
@@ -1134,7 +1134,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/dw/addWithdraw";
+  String url = "https://api.fubt.co/v1/dw/addWithdraw";
   jsonObject.put("coinName","btc");
   jsonObject.put("withdrawAddress","arrW$21wqqqweee_8776@sss");
   jsonObject.put("amount","1");
@@ -1173,7 +1173,7 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/dw/cancelWithdraw";
+  String url = "https://api.fubt.co/v1/dw/cancelWithdraw";
   jsonObject.put("id",335852324289249280L);
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
   jsonObject.put("accessKey",ACCESS_KEY.trim());
@@ -1230,7 +1230,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/dw/queryWithdrawRecording";
+  String url = "https://api.fubt.co/v1/dw/queryWithdrawRecording";
   String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表：此接口中的交易对参数为coinName而不是symbol）
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
