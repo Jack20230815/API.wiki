@@ -479,7 +479,7 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/getUser/personalFinanceList";
+  String url = "https://api.fubt.co/v1/personal/getUserFinanceList";
   String param = "selectType="+"all"+"&accessKey="+ACCESS_KEY;//传入参数
   String returnJson = BzuApiUtil.sendGet(url,param);
 ```
