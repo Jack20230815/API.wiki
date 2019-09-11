@@ -58,7 +58,11 @@ https://api.fubt.co/v1
 
 * 是否需要验签：N
 
-* 无请求参数
+* 请求参数
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|-----------|---------|------------|------|------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 
 * 响应参数: 
 
@@ -102,6 +106,7 @@ data:[币种名称]
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 | shortName| true     | string   |  CNY   | USD:美元  KRW:韩元  JPY:日元  VND:越南盾  |  
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 
 * 响应参数：
 "BTC":"68191.28" 表示BTC的价格为68191.28
@@ -137,7 +142,11 @@ data:[币种名称]
 
 * 是否需要验签：N
 
-* 无请求参数
+* 请求参数
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|-----------|---------|------------|------|------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 
 * 响应参数：
 
@@ -194,7 +203,11 @@ data:[币种名称]
 
 * 是否需要验签：N
 
-* 请求参数：无
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
+|-----------|---------|------------|------|------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 
 * 响应数据
 
@@ -259,6 +272,7 @@ data:[币种名称]
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |-----------|---------|------------|------|------------------------------------|
 |  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 
 * 响应数据：
 
@@ -311,6 +325,7 @@ data:[币种名称]
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 |    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
 |  step      | true     |   string  |      | 深度档数(STEP0=0-99,STEP1=0-19,STEP2=20-39,STEP3=40-59,STEP4=60-79,STEP5=80-99) |
 
@@ -372,6 +387,7 @@ data:[币种名称]
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                |
 |------------|----------|----------|--------|-------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 |  symbol   | true     |   string  |        |    交易对名称(BTCUSDT,ETHUSDT)     |
 
 * 响应参数：
@@ -420,6 +436,7 @@ data:[币种名称]
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 |    symbol  | true     |   string  |      | 交易对标识(BTCUSDT,ETHUSDT...)                                 |
 |  klineType | true     |   string  |      | 周期标识(min,min5,min15,min30,hour1,hour4,day,week)              |
 |  klineStep | true     |   string  |      | 长度 (step0 50条, STEP1 100条, STEP2 150条, STEP3 200条, STEP4 250条, STEP5 300条)|
@@ -466,6 +483,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | selectType | true     | string   | all    | all：查询用户所有资产 noall：查询用户非0资产  |
 
 * 响应参数：
@@ -514,6 +532,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | count      | true      | number  |        |   委托数量 |
 | matchType  | true      | string  |        | LIMIT:限价单 MARKET:市价单 |
 | payPwd     | true      | string  |        | 交易密码 |
@@ -563,6 +582,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | id         |   true   |  string  |        | 委单ID |
 
 * 响应参数： status ：success 为成功，其他为失败
@@ -597,6 +617,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | ids       | true      | List<String> |   | 单次不超过50个委单id    |
 
 * 响应参数： status ：success 为成功，其他为失败
@@ -634,6 +655,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | symbol | false | string | 交易对symbol |
 | type   | false | string | BUY:买单 SELL：卖单 |
 
@@ -670,6 +692,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | orderId    | true     | number   |        | 委单ID |
 
 * 响应参数：
@@ -677,24 +700,24 @@ data: [
 |  参数名称  | 是否必须 |    类型    |  描述      |
 |------------|----------|----------|------------|
 | id         | true     | string   | 委单ID |
-| userId     | true     | string   | 用户ID |
-| tradeId    | true     | string   | 交易对ID |
-| buyCoinId  | true     | string   | 买方币种ID |
-| sellCoinId | true     | string   | 卖方币种ID|
+| userId     | true     | Long    | 用户ID |
+| tradeId    | true     | Long    | 交易对ID |
+| buyCoinId  | true     | Long    | 买方币种ID |
+| sellCoinId | true     | Long    | 卖方币种ID|
 | status     | true     | string   | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销）|
 | type       | true     | string   | 委单类型（BUY:买单 SELL：卖单）|
-| matchType  | true     | string    | LIMIT:限价单 MARKET:市价单|
-| price      | true     | string    | 委单价格 |
-| count      | true     | string    | 委单数量 |
-| amount     | true     | string    | 委单金额 |
-| leftCount  | true     | string    | 剩余数量 |
-| completeCount | true  | string    | 成交数量 |
-| completePrice | true  | string    | 成交均价 |
-| completeAmount | true | string    | 成交金额 |
+| matchType  | true     | BigDecimal  | LIMIT:限价单 MARKET:市价单|
+| price      | true     | BigDecimal    | 委单价格 |
+| count      | true     | BigDecimal    | 委单数量 |
+| amount     | true     | BigDecimal    | 委单金额 |
+| leftCount  | true     | BigDecimal    | 剩余数量 |
+| completeCount | true  | BigDecimal    | 成交数量 |
+| completePrice | true  | BigDecimal    | 成交均价 |
+| completeAmount | true | BigDecimal    | 成交金额 |
 | source     | true     | string    | 来源 |
 | createTime | true     | string    | 创建时间 |
-| fees       | true     | string    | 手续费 |
-| version    | true     | string    | 版本号 |
+| fees       | true     | BigDecimal    | 手续费 |
+| version    | true     | number    | 版本号 |
 | symbol     | true     | string    | 交易对symbol |
 
 * 请求示例
@@ -744,6 +767,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | symbol | false | string  | 交易对symbol |
 | type   | false | string  | BUY:买单 SELL：卖单 |
 
@@ -752,24 +776,24 @@ data: [
 |  参数名称  |    类型    |  描述      |
 |------------|----------|------------|
 | id         |  string  | 委单ID |
-| userId     |  string  | 用户ID |
-| tradeId    |  string  | 交易对ID |
-| buyCoinId  |  string  | 买方币种ID |
-| sellCoinId |  string  | 卖方币种ID |
+| userId     |  Long | 用户ID |
+| tradeId    |  Long   | 交易对ID |
+| buyCoinId  |  Long   | 买方币种ID |
+| sellCoinId |  Long   | 卖方币种ID |
 | status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      |  string  | 委单单价 |
-| count      |  string  | 委单数量 |
-| amount     |  string  | 委单总价 |
-| leftCount  |  string  | 剩余数量 |
-| completeCount |  string  | 完成数量 |
-| completePrice |  string  | 已成交均价 |
-| completeAmount|  string  | 成交总额 |
+| matchType  |  BigDecimal    | LIMIT:限价单 MARKET:市价单 |
+| price      |  BigDecimal  | 委单单价 |
+| count      |  BigDecimal  | 委单数量 |
+| amount     |  BigDecimal  | 委单总价 |
+| leftCount  |  BigDecimal  | 剩余数量 |
+| completeCount |  BigDecimal  | 完成数量 |
+| completePrice |  BigDecimal  | 已成交均价 |
+| completeAmount|  BigDecimal    | 成交总额 |
 | source     |  string  | 来源  |
 | createTime |  string  | 创建时间 |
-| fees       |  string  | 手续费 |
-| version    |  string  | 版本 |
+| fees       |  BigDecimal  | 手续费 |
+| version    |  number| 版本 |
 | symbol     |  string  | 交易对symbol |
 
 * 请求示例
@@ -819,6 +843,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | symbol     | false    | string   |        | 交易对symbol |
 | matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
 | type       | false    | string   |        |BUY:买单 SELL：卖单 |
@@ -836,23 +861,23 @@ data: [
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
 | id         |  string  | 委单ID |
-| userId     |  string  | 用户ID |
-| tradeId    |  string  | 交易对ID |
-| buyCoinId  |  string  | 买方币种ID |
-| sellCoinId |  string  | 卖方币种ID |
+| userId     |  Long  | 用户ID |
+| tradeId    |  Long | 交易对ID |
+| buyCoinId  |  Long | 买方币种ID |
+| sellCoinId |  Long | 卖方币种ID |
 | status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      |  string  | 委单单价 |
-| count       |  string  | 委单数量 |
-| amount     |  string  | 委单总价 |
-| leftCount  |  string  | 剩余数量 |
-| completeCount |  string  | 完成数量 |
-| completePrice |  string  | 已成交均价 |
-| completeAmount|  string  | 成交总额 |
+| matchType  |  BigDecimal  | LIMIT:限价单 MARKET:市价单 |
+| price      |  BigDecimal    | 委单单价 |
+| count       |  BigDecimal  | 委单数量 |
+| amount     |  BigDecimal  | 委单总价 |
+| leftCount  |  BigDecimal  | 剩余数量 |
+| completeCount |  BigDecimal    | 完成数量 |
+| completePrice |  BigDecimal    | 已成交均价 |
+| completeAmount|  BigDecimal  | 成交总额 |
 | createTime |  string  | 创建时间 |
-| fees       |  string  | 手续费   |
-| version    |  string  | 版本 |
+| fees       |  BigDecimal  | 手续费   |
+| version    |  number  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
 * 请求示例
@@ -906,6 +931,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | symbol     | false    | string   |        | 交易对symbol |
 | matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
 | type       | false    | string   |        |BUY:买单 SELL：卖单 |
@@ -924,23 +950,23 @@ data: [
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
 | id         |  string  | 委单ID |
-| userId     |  string  | 用户ID |
-| tradeId    |  string  | 交易对ID |
-| buyCoinId  |  string  | 买方币种ID |
-| sellCoinId |  string  | 卖方币种ID |
+| userId     |  Long  | 用户ID |
+| tradeId    |  Long  | 交易对ID |
+| buyCoinId  |  Long  | 买方币种ID |
+| sellCoinId |  Long  | 卖方币种ID |
 | status    |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
-| price      |  string  | 委单单价 |
-| count      |  string  | 委单数量 |
-| amount     |  string  | 委单总价 |
-| leftCount  |  string  | 剩余数量 |
-| completeCount |  string  | 完成数量 |
-| completePrice |  string  | 已成交均价 |
+| matchType  |  BigDecimal  | LIMIT:限价单 MARKET:市价单 |
+| price      |  BigDecimal  | 委单单价 |
+| count      |  BigDecimal  | 委单数量 |
+| amount     |  BigDecimal  | 委单总价 |
+| leftCount  |  BigDecimal  | 剩余数量 |
+| completeCount |  BigDecimal  | 完成数量 |
+| completePrice |  BigDecimal  | 已成交均价 |
 | completeAmount|  string  | 成交总额 |
 | createTime  |  string  | 创建时间 |
-| fees       |  string  | 手续费   |
-| version    |  string  | 版本 |
+| fees       |  BigDecimal  | 手续费   |
+| version    |  number  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
 * 请求示例
@@ -1016,6 +1042,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | symbol     | false    | string   |        | 交易对symbol |
 | matchType  | false    | string   |        | LIMIT:限价单 MARKET:市价单 |
 | type       | false    | string   |        |BUY:买单 SELL：卖单 |
@@ -1032,18 +1059,18 @@ data: [
 | pageSize     |  number  | 当前页面条数 |
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
-| id         | string   | 成交明细ID  |
+| id         | Long   | 成交明细ID  |
 | entrustId  | string   | 委单ID  |
 | type        | string   | 委单类型（BUY:买单 SELL：卖单） |
-| tradeId    | string   | 交易对ID |
-| buyCoinId  | string   | 买方币种ID |
-| sellCoinId | string   | 卖方币种ID |
+| tradeId    | Long   | 交易对ID |
+| buyCoinId  | Long   | 买方币种ID |
+| sellCoinId | Long   | 卖方币种ID |
 | symbol     | string   | 交易对symbol |
 | matchType  | string   | LIMIT:限价单 MARKET:市价单 |
-| price      | string   | 成交单价 |
-| count      | string   | 成交数量 |
-| amount     | string   | 成交总额 |
-| fees       | string   | 手续费   |
+| price      | BigDecimal   | 成交单价 |
+| count      | BigDecimal   | 成交数量 |
+| amount     | BigDecimal   | 成交总额 |
+| fees       | BigDecimal   | 手续费   |
 | createTime | string   | 成交时间  |
 
 * 请求示例
@@ -1123,6 +1150,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | coinName   | true   |string   |        | 币种名称（btc...） |
 | withdrawAddress | true   |string   |        | 提币地址   |
 | amount     | true   |string   |        | 提币数量|    
@@ -1166,6 +1194,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | id         | true     | number   |        | 用户提币ID |
 
 * 响应参数： status ：success 为成功，其他为失败
@@ -1200,6 +1229,7 @@ data: [
 
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 | coinName   | false    | string   |        | 交易对symbol |
 | type       | false    | string   |        | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
 | startTime  | false    | string   |        | 查询开始日期, 日期格式yyyy-MM-dd HH:mm:ss |
