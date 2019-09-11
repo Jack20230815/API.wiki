@@ -533,6 +533,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | count      | true      | number  |        |   委托数量 |
 | matchType  | true      | string  |        | LIMIT:限价单 MARKET:市价单 |
 | payPwd     | true      | string  |        | 交易密码 |
@@ -583,6 +584,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | id         |   true   |  string  |        | 委单ID |
 
 * 响应参数： status ：success 为成功，其他为失败
@@ -618,6 +620,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | ids       | true      | List<String> |   | 单次不超过50个委单id    |
 
 * 响应参数： status ：success 为成功，其他为失败
@@ -656,6 +659,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | symbol | false | string | 交易对symbol |
 | type   | false | string | BUY:买单 SELL：卖单 |
 
@@ -1151,6 +1155,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | coinName   | true   |string   |        | 币种名称（btc...） |
 | withdrawAddress | true   |string   |        | 提币地址   |
 | amount     | true   |string   |        | 提币数量|    
@@ -1195,6 +1200,7 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | id         | true     | number   |        | 用户提币ID |
 
 * 响应参数： status ：success 为成功，其他为失败
