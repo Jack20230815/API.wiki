@@ -871,7 +871,7 @@ data: [
 | sellCoinId |  Long | 卖方币种ID |
 | status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  BigDecimal  | LIMIT:限价单 MARKET:市价单 |
+| matchType  |  String  | LIMIT:限价单 MARKET:市价单 |
 | price      |  BigDecimal    | 委单单价 |
 | count       |  BigDecimal  | 委单数量 |
 | amount     |  BigDecimal  | 委单总价 |
