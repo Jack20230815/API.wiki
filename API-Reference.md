@@ -135,6 +135,88 @@ data:[币种名称]
 </details>
 
 
+<details>
+<summary>  GET  /cms/bulletin 公告列表 </summary>
+
+* 是否需要验签：N
+
+* 请求参数：
+
+|  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
+|------------|----------|----------|--------|----------------------------------------------------------------|
+| language| true     | string   |     | 语言类型 中文简体：zh_cn 英文：en_US  |  
+|  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
+|pageNum   |  true    |    string  |        |    当前页数                     |
+|pageSize   |  true    |    string  |        |    当前页条数                     |
+
+* 响应参数：
+
+|  参数名称  |    类型    |  描述      |
+|------------|----------|------------|
+| pageNum     |  number  | 当前页 |
+| pageSize     |  number  | 当前页面条数 |
+| total     |  number  | 总条数 |
+| pages     |  number  | 总页数 |
+| id         |  number  | 主键|
+| title     |  string  | 标题 |
+| keyword    |  string | 关键字 |
+| showClientId  |  number |  |
+| isRoll |  string |  |
+| newsTypeId     |  number  |  |
+| content       |  string  | 内容 |
+| createTime  |  String  | 创建时间 |
+| updateTime      |  string    | 修改时间 |
+| creator       |  string  |  |
+| modifier     |  string  |  |
+| version  |  number  |  |
+| language |  string    | 语言 |
+| templateId |  number    |  |
+
+* 请求示例
+```
+  String url = "https://api.fubt.co/v1/cms/bulletin";
+  String param = "language="+"zh_cn"+"&accessKey="+ACCESS_KEY+"&pageNum="+"1"+"&pageSize="+"20";//传入参数
+  String returnJson = BzuApiUtil.sendGet(url,param);
+```
+
+* 响应示例
+```
+{
+	"meta": {
+		"success": true,
+		"code": 200,
+		"i18n_code": "common_success",
+		"message": "common_success",
+		"params": null
+	},
+	"data": {
+		"pageNum": 1,
+		"pageSize": 1,
+		"total": 306,
+		"pages": 306,
+		"list": [{
+			"id": 359035201650696192,
+			"title": "FUBT即将上线DSC",
+			"keyword": null,
+			"showClientId": 3,
+			"isRoll": "false",
+			"newsTypeId": 282921896020807680,
+			"content": "<p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;;\">尊敬的</span>FUBT用户：</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">FUBT即将上线DSC达世现金。</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">项目简介：</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">DSC达世现金是新一代以保护隐私为要旨的去中心化加密数字货币。它支持防篡改的即时交易，又有能为达世现金网络提供服务奖励制的点对点网络。总量恒定，每年挖矿产量递减8%，极具稀缺，全球任何地方、任何个人，即时发送，一秒完成支付，像信用卡一样方便快捷！转账手续费极低，任何一笔转账手续费不到1美分；无网支付使其拥有更广阔的发展版图；匿名支付、混币技术等实现完美的隐私保护。全节点奖励机制从本源上避免了传统模式算力攻击等，使其网络更安全！任何个人都可加入主节点，每个主节点独立存在，主节点越多，去中心化程度越高，网络更强大。</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">&nbsp;</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\"><span style=\"font-size: 12px; font-family: 微软雅黑;\">发行量：</span>&nbsp;368,000,000 </span></p><p><span style=\"font-family: 微软雅黑; font-size: 14px;\">流通量：5,200,000</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">官网：</span><a href=\"http://dashcash.io/\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.io/</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">白皮书：</span><a href=\"http://dashcash.io/DashCash-white-paper-Zh.pdf\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.io/DashCash-white-paper-Zh.pdf</span></a></p><p><span style=\"font-family: 微软雅黑; font-size: 14px;\">区块浏览器：&nbsp;</span><a href=\"http://dashcash.cc/\" style=\"text-decoration: underline; font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.cc/</span></a></p><p><br/></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">FUBT团队</span></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">2019年9月18日</span></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑; font-size: 14px;\"><br/></span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">风险提示：</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">数字资产是一种创新产品，价格波动较大，请您理性判断自己的风险承担能力，审慎做出决策。</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">&nbsp;</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Twitter：</span><a href=\"https://twitter.com/FuHongkong\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://twitter.com/FuHongkong</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Telegram：</span><a href=\"https://t.me/FuBT_English\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://t.me/FuBT_English</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Facebook：</span><a href=\"https://www.facebook.com/HKFUBT/\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.facebook.com/HKFUBT/</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Reddit：</span><a href=\"https://www.reddit.com/user/FUBTGlobal\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.reddit.com/user/FUBTGlobal</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">APP下载：</span><a href=\"#/guideOfDownload\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.fubt.com/#/guideOfDownload</span></a></p><p style=\"margin: 0px; padding: 0px;\"><br/></p>",
+			"createTime": "2019-09-18T09:57:43.000+0000",
+			"updateTime": "2019-09-18T09:57:43.000+0000",
+			"creator": "FUBT Team",
+			"modifier": "FUBT Team",
+			"version": 1,
+			"language": "zh_CN",
+			"templateId": 359035201650696192
+		}]
+	}
+}
+
+```
+</details>
+
+
 ## 行情
 
 <details>
