@@ -73,9 +73,9 @@ data:[币种名称]
 * 请求示例
 
 ```
-  String url = "https://api.fubt.co/v1/coin/enabled";
-  String param = "accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/coin/enabled";
+  String param = "accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 
 ```
 
@@ -113,9 +113,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/coin/exchange";
-  String param = "shortName="+"CNY"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/coin/exchange";
+  String param = "shortName=" + shortName + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -174,9 +174,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/cms/bulletin";
-  String param = "language="+"zh_cn"+"&accessKey="+ACCESS_KEY+"&pageNum="+"1"+"&pageSize="+"20";//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/cms/bulletin";
+  String param = "accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY) + "&language=" + request.getLanguage() +"&pageNum=" + request.getPageNum() + "&pageSize=" + request.getPageSize();
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -242,9 +242,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/tradeInfo";
-  String param = "accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/tradeInfo";
+  String param = "accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -308,9 +308,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/tickers";
-  String param = "accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/tickers";
+  String param = "accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
   
 ```
 * 响应示例
@@ -372,9 +372,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/ticker";
-  String param ="symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/ticker";
+  String param = "symbol=" + symbol + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -424,9 +424,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/depth";
-  String param = "symbol="+"BTCUSDT"+"&step="+"STEP1"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/depth";
+  String param = "symbol=" + symbol + "&step=" + step + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -483,9 +483,9 @@ data:[币种名称]
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/trade";
-  String param = "symbol="+"BTCUSDT"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/trade";
+  String param = "symbol=" + symbol + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -533,9 +533,9 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/market/kline";
-  String param = "symbol="+"BTCUSDT"+"&klineType="+"min"+"&klineStep="+"step0"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/market/kline";
+  String param = "symbol=" + klineRequest.getSymbol() + "&klineType=" + klineRequest.getKlineType() + "&klineStep=" + klineRequest.getKlineStep()+ "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -579,9 +579,9 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/personal/getUserFinanceList";
-  String param = "selectType="+"all"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/personal/getUserFinanceList";
+  String param = "selectType=" + selectType + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -633,16 +633,18 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/order/saveEntrust";
-  jsonObject.put("count",1);
-  jsonObject.put("matchType","MARKET");
-  jsonObject.put("payPwd","121212");
-  jsonObject.put("price",1);
-  jsonObject.put("symbol","FUCFBT");
-  jsonObject.put("type","SELL");
+  String method = "/order/saveEntrust";
+  jsonObject.put("count", entrustRequest.getCount());
+  jsonObject.put("matchType", entrustRequest.getMatchType());
+  jsonObject.put("payPwd", entrustRequest.getPayPwd());
+  if (null != entrustRequest.getPrice() && !"".equals(entrustRequest.getPrice())) {
+    jsonObject.put("price", entrustRequest.getPrice());
+  }
+  jsonObject.put("symbol", entrustRequest.getSymbol());
+  jsonObject.put("type", entrustRequest.getType());
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
-  jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+  jsonObject.put("accessKey", ConstantKey.ACCESS_KEY);
+  String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 ```
 
 * 响应示例
@@ -674,11 +676,11 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/order/cancelEntrust";
-  jsonObject.put("id",1233322L);
+  String method = "/order/cancelEntrust";
+  jsonObject.put("id", id);
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
-  jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+  jsonObject.put("accessKey", ConstantKey.ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 ```
 
 * 响应示例
@@ -710,14 +712,11 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/order/batchCancel";
-  List<String> list = new ArrayList<>();
-  list.add("233333");
-  list.add("112222");
-  jsonObject.put("ids",list);
+  String method = "/order/batchCancel";
+  jsonObject.put("ids", ids);
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
-  jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+  jsonObject.put("accessKey", ConstantKey.ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 ```
 
 * 响应示例
@@ -750,12 +749,16 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/order/batchCancelOpenOrders";
-  jsonObject.put("symbol","FUCFBT");
-  jsonObject.put("type","BUY");
+  String method = "/order/batchCancelOpenOrders";
+  if (null != batchCancelRequest.getSymbol() && !"".equals(batchCancelRequest.getSymbol())) {
+    jsonObject.put("symbol", batchCancelRequest.getSymbol());
+  }
+  if (null != batchCancelRequest.getType() && !"".equals(batchCancelRequest.getType())) {
+    jsonObject.put("type", batchCancelRequest.getType());
+  }
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
-  jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+  jsonObject.put("accessKey", ConstantKey.ACCESS_KEY.trim());
+  String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 ```
 
 * 响应示例
@@ -808,9 +811,9 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/order/queryOrderById";
-  String param = "orderId="+2333211L+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/order/queryOrderById";
+  String param = "orderId=" + orderId + "&accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY);
+  String returnJson = BzuApiUtil.sendGet(method, param);
 ```
 
 * 响应示例
@@ -884,9 +887,16 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/order/openOrders";
-  String param = "symbol="+"FUCFBT"+"&type="+"BUY"+"&accessKey="+ACCESS_KEY;//传入参数
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  String method = "/order/openOrders";
+  StringBuffer stringBuffer = new StringBuffer();
+  stringBuffer.append("accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY.trim()));
+  if (null != symbol && !"".equals(symbol)) {
+    stringBuffer.append("&symbol=" + symbol);
+  }
+  if (null != type && !"".equals(type)) {
+    stringBuffer.append("&type=" + type);
+  }
+  String returnJson = BzuApiUtil.sendGet(method, stringBuffer.toString());
 ```
 
 * 响应示例
@@ -968,9 +978,31 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/order/queryMyEntrust";
-  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  StringBuffer stringBuffer = new StringBuffer();
+  String method = "/order/queryMyEntrust";
+  stringBuffer.append("accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY.trim()));
+  if (myEntrustRequest.getType() != null && !"".equals(myEntrustRequest.getType())) {
+    stringBuffer.append("&type=" + myEntrustRequest.getType());
+  }
+  if (myEntrustRequest.getSymbol() != null && !"".equals(myEntrustRequest.getSymbol())) {
+    stringBuffer.append("&symbol=" + myEntrustRequest.getSymbol());
+  }
+  if (myEntrustRequest.getMatchType() != null && !"".equals(myEntrustRequest.getMatchType())) {
+    stringBuffer.append("&type=" + myEntrustRequest.getType());
+  }
+  if (myEntrustRequest.getStartTime() != null && !"".equals(myEntrustRequest.getStartTime())) {
+    stringBuffer.append("&startTime=" + myEntrustRequest.getStartTime());
+  }
+  if (myEntrustRequest.getEndTime() != null && !"".equals(myEntrustRequest.getEndTime())) {
+    stringBuffer.append("&endTime=" + myEntrustRequest.getEndTime());
+  }
+  if (myEntrustRequest.getCurrentPage() != null && !"".equals(myEntrustRequest.getCurrentPage())) {
+    stringBuffer.append("&currentPage=" + myEntrustRequest.getCurrentPage());
+  }
+  if (myEntrustRequest.getPageSize() != null && !"".equals(myEntrustRequest.getPageSize())) {
+    stringBuffer.append("&pageSize=" + myEntrustRequest.getPageSize());
+  }
+  String returnJson = BzuApiUtil.sendGet(method, stringBuffer.toString());
 ```
 
 * 响应json:
@@ -1057,9 +1089,34 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/order/queryMyHisEntrust";
-  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
-  String returnJson = BzuApiUtil.sendGet(url,param);
+  StringBuffer stringBuffer = new StringBuffer();
+  String method = "/order/queryMyHisEntrust";
+  stringBuffer.append("accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY.trim()));
+  if (myHisEntrustRequest.getType() != null && !"".equals(myHisEntrustRequest.getType())) {
+    stringBuffer.append("&type=" + myHisEntrustRequest.getType());
+  }
+  if (myHisEntrustRequest.getSymbol() != null && !"".equals(myHisEntrustRequest.getSymbol())) {
+    stringBuffer.append("&symbol=" + myHisEntrustRequest.getSymbol());
+  }
+  if (myHisEntrustRequest.getMatchType() != null && !"".equals(myHisEntrustRequest.getMatchType())) {
+    stringBuffer.append("&type=" + myHisEntrustRequest.getType());
+  }
+  if (myHisEntrustRequest.getStartTime() != null && !"".equals(myHisEntrustRequest.getStartTime())) {
+    stringBuffer.append("&startTime=" + myHisEntrustRequest.getStartTime());
+  }
+  if (myHisEntrustRequest.getEndTime() != null && !"".equals(myHisEntrustRequest.getEndTime())) {
+    stringBuffer.append("&endTime=" + myHisEntrustRequest.getEndTime());
+  }
+  if (myHisEntrustRequest.getCurrentPage() != null && !"".equals(myHisEntrustRequest.getCurrentPage())) {
+    stringBuffer.append("&currentPage=" + myHisEntrustRequest.getCurrentPage());
+  }
+  if (myHisEntrustRequest.getPageSize() != null && !"".equals(myHisEntrustRequest.getPageSize())) {
+    stringBuffer.append("&pageSize=" + myHisEntrustRequest.getPageSize());
+  }
+  if (myHisEntrustRequest.getStatus() != null && !"".equals(myHisEntrustRequest.getStatus())) {
+    stringBuffer.append("&status=" + myHisEntrustRequest.getStatus());
+  }
+  String returnJson = BzuApiUtil.sendGet(method, stringBuffer.toString());
 ```
 
 * 响应json:
@@ -1161,9 +1218,31 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/order/queryMyEntrustOrder";
-  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表）
-  String returnJson = BzuApiUtil.sendGet(url,param);
+          StringBuffer stringBuffer = new StringBuffer();
+          String method = "/order/queryMyEntrustOrder";
+          stringBuffer.append("accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY.trim()));
+          if (myEntrustRequest.getType() != null && !"".equals(myEntrustRequest.getType())) {
+              stringBuffer.append("&type=" + myEntrustRequest.getType());
+          }
+          if (myEntrustRequest.getSymbol() != null && !"".equals(myEntrustRequest.getSymbol())) {
+              stringBuffer.append("&symbol=" + myEntrustRequest.getSymbol());
+          }
+          if (myEntrustRequest.getMatchType() != null && !"".equals(myEntrustRequest.getMatchType())) {
+              stringBuffer.append("&type=" + myEntrustRequest.getType());
+          }
+          if (myEntrustRequest.getStartTime() != null && !"".equals(myEntrustRequest.getStartTime())) {
+              stringBuffer.append("&startTime=" + myEntrustRequest.getStartTime());
+          }
+          if (myEntrustRequest.getEndTime() != null && !"".equals(myEntrustRequest.getEndTime())) {
+              stringBuffer.append("&endTime=" + myEntrustRequest.getEndTime());
+          }
+          if (myEntrustRequest.getCurrentPage() != null && !"".equals(myEntrustRequest.getCurrentPage())) {
+              stringBuffer.append("&currentPage=" + myEntrustRequest.getCurrentPage());
+          }
+          if (myEntrustRequest.getPageSize() != null && !"".equals(myEntrustRequest.getPageSize())) {
+              stringBuffer.append("&pageSize=" + myEntrustRequest.getPageSize());
+          }
+          String returnJson = BzuApiUtil.sendGet(method, stringBuffer.toString());
 ```
 
 * 响应json:
@@ -1248,16 +1327,16 @@ data: [
 
 * 请求示例
 ```
-  JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/dw/addWithdraw";
-  jsonObject.put("coinName","btc");
-  jsonObject.put("withdrawAddress","arrW$21wqqqweee_8776@sss");
-  jsonObject.put("amount","1");
-  jsonObject.put("networkFees","0.2");
-  jsonObject.put("remark","wqq");
-  jsonObject.put("timestamp", System.currentTimeMillis() + "");
-  jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+          JSONObject jsonObject = new JSONObject();
+          String method = "/dw/addWithdraw";
+          jsonObject.put("coinName", withdrawRequest.getCoinName());
+          jsonObject.put("withdrawAddress", withdrawRequest.getWithdrawAddress());
+          jsonObject.put("amount", withdrawRequest.getAmount());
+          jsonObject.put("networkFees", withdrawRequest.getNetworkFees());
+          jsonObject.put("remark", withdrawRequest.getRemark());
+          jsonObject.put("timestamp", System.currentTimeMillis() + "");
+          jsonObject.put("accessKey", ConstantKey.ACCESS_KEY.trim());
+          String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 
 ```
 
@@ -1290,11 +1369,11 @@ data: [
 * 请求示例
 ```
   JSONObject jsonObject = new JSONObject();
-  String url = "https://api.fubt.co/v1/dw/cancelWithdraw";
-  jsonObject.put("id",335852324289249280L);
+  String method = "/dw/cancelWithdraw";
+  jsonObject.put("id",id);
   jsonObject.put("timestamp", System.currentTimeMillis() + "");
   jsonObject.put("accessKey",ACCESS_KEY.trim());
-  String json = BzuApiUtil.getJsonPost(jsonObject,url,SECRET_KEY);
+  String json = BzuApiUtil.getJsonPost(jsonObject, method, ConstantKey.SECRET_KEY);
 ```
 
 * 响应示例
@@ -1348,9 +1427,28 @@ data: [
 
 * 请求示例
 ```
-  String url = "https://api.fubt.co/v1/dw/queryWithdrawRecording";
-  String param = "accessKey="+ACCESS_KEY;//传入参数（可根据自己需求填入响应的查询参数，具体参见接口列表：此接口中的交易对参数为coinName而不是symbol）
-  String returnJson = BzuApiUtil.sendGet(url,param);
+          StringBuffer stringBuffer = new StringBuffer();
+          String method = "/dw/queryWithdrawRecording";
+          stringBuffer.append("accessKey=" + URLEncoder.encode(ConstantKey.ACCESS_KEY.trim()));
+          if (request.getType() != null && !"".equals(request.getType())) {
+              stringBuffer.append("&type=" + request.getType());
+          }
+          if (request.getCoinName() != null && !"".equals(request.getCoinName())) {
+              stringBuffer.append("&coinName=" + request.getCoinName());
+          }
+          if (request.getStartTime() != null && !"".equals(request.getStartTime())) {
+              stringBuffer.append("&startTime=" + request.getStartTime());
+          }
+          if (request.getEndTime() != null && !"".equals(request.getEndTime())) {
+              stringBuffer.append("&endTime=" + request.getEndTime());
+          }
+          if (request.getCurrentPage() != null && !"".equals(request.getCurrentPage())) {
+              stringBuffer.append("&currentPage=" + request.getCurrentPage());
+          }
+          if (request.getPageSize() != null && !"".equals(request.getPageSize())) {
+              stringBuffer.append("&pageSize=" + request.getPageSize());
+          }
+          String returnJson = BzuApiUtil.sendGet(method, stringBuffer.toString());
 ```
 
 * 响应示例
