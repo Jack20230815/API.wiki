@@ -54,7 +54,7 @@ https://api.fubt.co/v1
 ## 基础
 
 <details>
-<summary>  GET  /coin/enabled 获取币种信息列表 </summary>
+<summary>  GET  /coin/enabled 币种信息 </summary>
 
 * 是否需要验签：N
 
@@ -220,7 +220,7 @@ data:[币种名称]
 ## 行情
 
 <details>
-<summary> GET  /market/tradeInfo 获得全部交易对计价单位和小数位 </summary>
+<summary> GET  /market/tradeInfo 所有交易对计价单位和小数位 </summary>
 
 * 是否需要验签：N
 
@@ -281,7 +281,7 @@ data:[币种名称]
 
 
 <details>
-<summary> GET  /market/tickers 获得全部交易对的信息 </summary>
+<summary> GET  /market/tickers 所有交易对的信息 </summary>
 
 * 是否需要验签：N
 
@@ -345,7 +345,7 @@ data:[币种名称]
 
 
 <details>
-<summary> GET  /market/ticker 获得指定交易对的信息 </summary>
+<summary> GET  /market/ticker 指定交易对的信息 </summary>
 
 * 是否需要验签：N
 
@@ -399,7 +399,7 @@ data:[币种名称]
 
 
 <details>
-<summary> GET  /market/depth 获得指定交易对深度数据 </summary>
+<summary> GET  /market/depth 指定交易对深度数据 </summary>
 
 * 是否需要验签：N
 
@@ -461,7 +461,7 @@ data:[币种名称]
 
 
 <details>
-<summary> GET  /market/trade 获得指定交易对的历史成交数据 </summary>
+<summary> GET  /market/trade 指定交易对的历史成交数据 </summary>
 
 * 是否需要验签：N
 
@@ -510,7 +510,7 @@ data:[币种名称]
 
 
 <details>
-<summary> GET  /market/kline 获得指定交易对的K线数据 </summary>
+<summary> GET  /market/kline 指定交易对的K线数据 </summary>
 
 * 是否需要验签：N
 
@@ -848,7 +848,7 @@ data: [
 
 
 <details>
-<summary> GET  /order/openOrders 查询用户当前未成交订单 </summary>
+<summary> GET  /order/openOrders 用户当前未成交订单查询 </summary>
 
 * 是否需要验签：N
 
@@ -931,7 +931,7 @@ data: [
 
 
 <details>
-<summary>  GET  /order/queryMyEntrust 查询我的委单 </summary>
+<summary>  GET  /order/queryMyEntrust 我的委单查询 </summary>
 
 * 是否需要验签：N
 
@@ -1041,7 +1041,7 @@ data: [
 
 
 <details>
-<summary>  GET  /order/queryMyHisEntrust 查询我的历史订单 </summary>
+<summary>  GET  /order/queryMyHisEntrust 我的历史订单查询 </summary>
 
 * 是否需要验签：N
 
@@ -1388,7 +1388,7 @@ data: [
 
 
 <details>
-<summary>  GET  /dw/queryWithdrawRecording 查询用户充提记录 </summary>
+<summary>  GET  /dw/queryWithdrawRecording 用户充提记录查询 </summary>
 
 * 是否需要验签：N
 
