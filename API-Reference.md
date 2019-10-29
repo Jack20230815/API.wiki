@@ -741,8 +741,8 @@ data: [
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 |  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
-| symbol | false | string | 交易对symbol |
-| type   | false | string | BUY:买单 SELL：卖单 |
+| symbol    | false    | string    |        |交易对symbol                      |
+| type      | false    | string    |        |BUY:买单 SELL：卖单     |
 
 * 响应参数： status ：success 为成功，其他为失败
 
@@ -857,8 +857,8 @@ data: [
 |  参数名称  | 是否必须 |    类型    | 默认值 |                  描述                                           |
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
-| symbol | false | string  | 交易对symbol |
-| type   | false | string  | BUY:买单 SELL：卖单 |
+| symbol | false | string  |    | 交易对symbol |
+| type   | false | string  |    | BUY:买单 SELL：卖单 |
 
 * 响应参数：
 
