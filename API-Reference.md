@@ -1319,6 +1319,7 @@ data: [
 |  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
 | coinName   | true   |string   |        | 币种名称（btc...） |
 | withdrawAddress | true   |string   |        | 提币地址   |
+| payCode| true   |string   |        | 交易密码   |
 | amount     | true   |string   |        | 提币数量|    
 | networkFees| true   |string   |        | 手续费 |
 | remark      | false   |string   |        | 提币标签 |
@@ -1331,6 +1332,7 @@ data: [
           String method = "/dw/addWithdraw";
           jsonObject.put("coinName", withdrawRequest.getCoinName());
           jsonObject.put("withdrawAddress", withdrawRequest.getWithdrawAddress());
+          jsonObject.put("payCode", withdrawRequest.getPayCode());
           jsonObject.put("amount", withdrawRequest.getAmount());
           jsonObject.put("networkFees", withdrawRequest.getNetworkFees());
           jsonObject.put("remark", withdrawRequest.getRemark());
