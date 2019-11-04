@@ -31,7 +31,6 @@ https://api.fubt.co/v1
 
 - 限制频率（行情接口1秒1次，交易接口1秒30次）。
 
-- **请求示例中的接口调用方法，请将Code中demo下的 apiUtils-1.0-SNAPSHOT.jar 下载，进行使用**。
 </details>
 
 <details>
