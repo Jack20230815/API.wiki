@@ -145,8 +145,8 @@ data:[币种名称]
 |------------|----------|----------|--------|----------------------------------------------------------------|
 | language| true     | string   |     | 语言类型 中文简体：zh_cn 英文：en_US  |  
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
-|pageNum   |  true    |    string  |        |    当前页数                     |
-|pageSize   |  true    |    string  |        |    当前页条数                     |
+|pageNum   |  true    |    number  |        |    当前页数                     |
+|pageSize   |  true    |    number  |        |    当前页条数                     |
 
 * 响应参数：
 
@@ -668,7 +668,7 @@ data: [
 |------------|----------|----------|--------|----------------------------------------------------------------|
 |  accessKey| true     |   string  |        |    API管理中申请的ACCESS_KEY     |
 |  secretKey| true     |   string  |        |    API管理中申请的SECRET_KEY     |
-| id         |   true   |  string  |        | 委单ID |
+| id         |   true   |  number  |        | 委单ID |
 
 * 响应参数： status ：success 为成功，其他为失败
 
@@ -788,23 +788,23 @@ data: [
 |  参数名称  | 是否必须 |    类型    |  描述      |
 |------------|----------|----------|------------|
 | id         | true     | string   | 委单ID |
-| userId     | true     | Long    | 用户ID |
-| tradeId    | true     | Long    | 交易对ID |
-| buyCoinId  | true     | Long    | 买方币种ID |
-| sellCoinId | true     | Long    | 卖方币种ID|
+| userId     | true     | number    | 用户ID |
+| tradeId    | true     | number    | 交易对ID |
+| buyCoinId  | true     | number    | 买方币种ID |
+| sellCoinId | true     | number   | 卖方币种ID|
 | status     | true     | string   | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销）|
 | type       | true     | string   | 委单类型（BUY:买单 SELL：卖单）|
-| matchType  | true     | BigDecimal  | LIMIT:限价单 MARKET:市价单|
-| price      | true     | BigDecimal    | 委单价格 |
-| count      | true     | BigDecimal    | 委单数量 |
-| amount     | true     | BigDecimal    | 委单金额 |
-| leftCount  | true     | BigDecimal    | 剩余数量 |
-| completeCount | true  | BigDecimal    | 成交数量 |
-| completePrice | true  | BigDecimal    | 成交均价 |
-| completeAmount | true | BigDecimal    | 成交金额 |
+| matchType  | true     | string   | LIMIT:限价单 MARKET:市价单|
+| price      | true     | number   | 委单价格 |
+| count      | true     | number   | 委单数量 |
+| amount     | true     | number   | 委单金额 |
+| leftCount  | true     | number   | 剩余数量 |
+| completeCount | true  | number   | 成交数量 |
+| completePrice | true  | number   | 成交均价 |
+| completeAmount | true | number   | 成交金额 |
 | source     | true     | string    | 来源 |
 | createTime | true     | string    | 创建时间 |
-| fees       | true     | BigDecimal    | 手续费 |
+| fees       | true     | number   | 手续费 |
 | version    | true     | number    | 版本号 |
 | symbol     | true     | string    | 交易对symbol |
 
@@ -864,23 +864,23 @@ data: [
 |  参数名称  |    类型    |  描述      |
 |------------|----------|------------|
 | id         |  string  | 委单ID |
-| userId     |  Long | 用户ID |
-| tradeId    |  Long   | 交易对ID |
-| buyCoinId  |  Long   | 买方币种ID |
-| sellCoinId |  Long   | 卖方币种ID |
+| userId     |  number   | 用户ID |
+| tradeId    |  number   | 交易对ID |
+| buyCoinId  |  number   | 买方币种ID |
+| sellCoinId |  number   | 卖方币种ID |
 | status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  BigDecimal    | LIMIT:限价单 MARKET:市价单 |
-| price      |  BigDecimal  | 委单单价 |
-| count      |  BigDecimal  | 委单数量 |
-| amount     |  BigDecimal  | 委单总价 |
-| leftCount  |  BigDecimal  | 剩余数量 |
-| completeCount |  BigDecimal  | 完成数量 |
-| completePrice |  BigDecimal  | 已成交均价 |
-| completeAmount|  BigDecimal    | 成交总额 |
+| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      |  number   | 委单单价 |
+| count      |  number   | 委单数量 |
+| amount     |  number   | 委单总价 |
+| leftCount  |  number   | 剩余数量 |
+| completeCount |  number   | 完成数量 |
+| completePrice |  number   | 已成交均价 |
+| completeAmount|  number   | 成交总额 |
 | source     |  string  | 来源  |
 | createTime |  string  | 创建时间 |
-| fees       |  BigDecimal  | 手续费 |
+| fees       |  number   | 手续费 |
 | version    |  number| 版本 |
 | symbol     |  string  | 交易对symbol |
 
@@ -956,22 +956,22 @@ data: [
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
 | id         |  string  | 委单ID |
-| userId     |  Long  | 用户ID |
-| tradeId    |  Long | 交易对ID |
-| buyCoinId  |  Long | 买方币种ID |
-| sellCoinId |  Long | 卖方币种ID |
+| userId     |  number   | 用户ID |
+| tradeId    |  number   | 交易对ID |
+| buyCoinId  |  number   | 买方币种ID |
+| sellCoinId |  number   | 卖方币种ID |
 | status     |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
 | matchType  |  String  | LIMIT:限价单 MARKET:市价单 |
-| price      |  BigDecimal    | 委单单价 |
-| count       |  BigDecimal  | 委单数量 |
-| amount     |  BigDecimal  | 委单总价 |
-| leftCount  |  BigDecimal  | 剩余数量 |
-| completeCount |  BigDecimal    | 完成数量 |
-| completePrice |  BigDecimal    | 已成交均价 |
-| completeAmount|  BigDecimal  | 成交总额 |
+| price      |  number   | 委单单价 |
+| count       |  number   | 委单数量 |
+| amount     |  number   | 委单总价 |
+| leftCount  |  number   | 剩余数量 |
+| completeCount |  number   | 完成数量 |
+| completePrice |  number       | 已成交均价 |
+| completeAmount|  number   | 成交总额 |
 | createTime |  string  | 创建时间 |
-| fees       |  BigDecimal  | 手续费   |
+| fees       |  number   | 手续费   |
 | version    |  number  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
@@ -1066,23 +1066,23 @@ data: [
 | pageSize     |  number  | 当前页面条数 |
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
-| id         |  string  | 委单ID |
-| userId     |  Long  | 用户ID |
-| tradeId    |  Long  | 交易对ID |
-| buyCoinId  |  Long  | 买方币种ID |
-| sellCoinId |  Long  | 卖方币种ID |
+| id         |  number   | 委单ID |
+| userId     |  number   | 用户ID |
+| tradeId    |  number   | 交易对ID |
+| buyCoinId  |  number   | 买方币种ID |
+| sellCoinId |  number   | 卖方币种ID |
 | status    |  string  | 状态（NO-TRADE:未成交 SOME-TRADE:部分成交 COMPLE-TRADE:完全成交 WITHDRAWN:已撤销） |
 | type       |  string  | 委单类型（BUY:买单 SELL：卖单） |
-| matchType  |  BigDecimal  | LIMIT:限价单 MARKET:市价单 |
-| price      |  BigDecimal  | 委单单价 |
-| count      |  BigDecimal  | 委单数量 |
-| amount     |  BigDecimal  | 委单总价 |
-| leftCount  |  BigDecimal  | 剩余数量 |
-| completeCount |  BigDecimal  | 完成数量 |
-| completePrice |  BigDecimal  | 已成交均价 |
-| completeAmount|  string  | 成交总额 |
+| matchType  |  string  | LIMIT:限价单 MARKET:市价单 |
+| price      |  number   | 委单单价 |
+| count      |  number   | 委单数量 |
+| amount     |  number   | 委单总价 |
+| leftCount  |  number   | 剩余数量 |
+| completeCount |  number   | 完成数量 |
+| completePrice |  number   | 已成交均价 |
+| completeAmount|  number   | 成交总额 |
 | createTime  |  string  | 创建时间 |
-| fees       |  BigDecimal  | 手续费   |
+| fees       |  number   | 手续费   |
 | version    |  number  | 版本 |
 | symbol     |  string  | 交易对symbol |
 
@@ -1204,15 +1204,15 @@ data: [
 | id         | Long   | 成交明细ID  |
 | entrustId  | string   | 委单ID  |
 | type        | string   | 委单类型（BUY:买单 SELL：卖单） |
-| tradeId    | Long   | 交易对ID |
-| buyCoinId  | Long   | 买方币种ID |
-| sellCoinId | Long   | 卖方币种ID |
+| tradeId    | number  | 交易对ID |
+| buyCoinId  | number  | 买方币种ID |
+| sellCoinId | number  | 卖方币种ID |
 | symbol     | string   | 交易对symbol |
 | matchType  | string   | LIMIT:限价单 MARKET:市价单 |
-| price      | BigDecimal   | 成交单价 |
-| count      | BigDecimal   | 成交数量 |
-| amount     | BigDecimal   | 成交总额 |
-| fees       | BigDecimal   | 手续费   |
+| price      | number  | 成交单价 |
+| count      | number  | 成交数量 |
+| amount     | number  | 成交总额 |
+| fees       | number  | 手续费   |
 | createTime | string   | 成交时间  |
 
 * 请求示例
@@ -1409,9 +1409,9 @@ data: [
 
 |  参数名称 |    类型    |  描述      |
 |-----------|----------|------------|
-| id         | string   | 充提记录ID |
-| userId   | string   | 用户ID    |
-| coinId   | string   | 币种ID    |
+| id         | number   | 充提记录ID |
+| userId   | number   | 用户ID    |
+| coinId   | number   | 币种ID    |
 | type     | string   | 交易类型 RECHARGE:充值 WITHDRAW:提现 |
 | status   | string   | 状态 WAIT-WITHDRAW:等待提现 LOCK:锁定 WITHDRAW-SUCCESS:提现成功 CANCEL:取消 RECHARGING:确认中 RECHARGE-SUCCESS:充值成功 AUDITED:已审核 |
 | amount    | string   | 数量 |
