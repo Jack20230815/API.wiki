@@ -1066,7 +1066,7 @@ data: [
 | pageSize     |  number  | 当前页面条数 |
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
-| id         |  number   | 委单ID |
+| id         |  string| 委单ID |
 | userId     |  number   | 用户ID |
 | tradeId    |  number   | 交易对ID |
 | buyCoinId  |  number   | 买方币种ID |
@@ -1201,7 +1201,7 @@ data: [
 | pageSize     |  number  | 当前页面条数 |
 | total     |  number  | 总条数 |
 | pages     |  number  | 总页数 |
-| id         | Long   | 成交明细ID  |
+| id         | number| 成交明细ID  |
 | entrustId  | string   | 委单ID  |
 | type        | string   | 委单类型（BUY:买单 SELL：卖单） |
 | tradeId    | number  | 交易对ID |
