@@ -2,7 +2,7 @@
 
 接口请求基础地址： 
 ```
-https://api.fubt.co/v1 
+https://XXX/v1/rest/api
 ```
 <details> 
 <summary> 请求说明：</summary>
@@ -84,9 +84,7 @@ data:[币种名称]
     "status": "success",
     "message": null,
     "data": [
-        "fbt",
         "btc",
-        "fuc",
         "eth",
         "usdt"
     ]
@@ -125,7 +123,6 @@ data:[币种名称]
     "data": {
         "BTC":"68191.28",
         "ETH":"1453.42",
-        "FBT":"1",
         "USDT":"6.9905"
     }
 }
@@ -195,12 +192,12 @@ data:[币种名称]
 		"pages": 306,
 		"list": [{
 			"id": 359035201650696192,
-			"title": "FUBT即将上线DSC",
+			"title": "标题内容",
 			"keyword": null,
 			"showClientId": 3,
 			"isRoll": "false",
 			"newsTypeId": 282921896020807680,
-			"content": "<p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;;\">尊敬的</span>FUBT用户：</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">FUBT即将上线DSC达世现金。</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">项目简介：</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">DSC达世现金是新一代以保护隐私为要旨的去中心化加密数字货币。它支持防篡改的即时交易，又有能为达世现金网络提供服务奖励制的点对点网络。总量恒定，每年挖矿产量递减8%，极具稀缺，全球任何地方、任何个人，即时发送，一秒完成支付，像信用卡一样方便快捷！转账手续费极低，任何一笔转账手续费不到1美分；无网支付使其拥有更广阔的发展版图；匿名支付、混币技术等实现完美的隐私保护。全节点奖励机制从本源上避免了传统模式算力攻击等，使其网络更安全！任何个人都可加入主节点，每个主节点独立存在，主节点越多，去中心化程度越高，网络更强大。</span></p><p style=\"text-indent:28px\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">&nbsp;</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\"><span style=\"font-size: 12px; font-family: 微软雅黑;\">发行量：</span>&nbsp;368,000,000 </span></p><p><span style=\"font-family: 微软雅黑; font-size: 14px;\">流通量：5,200,000</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">官网：</span><a href=\"http://dashcash.io/\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.io/</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">白皮书：</span><a href=\"http://dashcash.io/DashCash-white-paper-Zh.pdf\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.io/DashCash-white-paper-Zh.pdf</span></a></p><p><span style=\"font-family: 微软雅黑; font-size: 14px;\">区块浏览器：&nbsp;</span><a href=\"http://dashcash.cc/\" style=\"text-decoration: underline; font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">http://dashcash.cc/</span></a></p><p><br/></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">FUBT团队</span></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑; font-size: 14px;\">2019年9月18日</span></p><p style=\"text-align:right\"><span style=\"font-family: 微软雅黑; font-size: 14px;\"><br/></span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">风险提示：</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">数字资产是一种创新产品，价格波动较大，请您理性判断自己的风险承担能力，审慎做出决策。</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">&nbsp;</span></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Twitter：</span><a href=\"https://twitter.com/FuHongkong\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://twitter.com/FuHongkong</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Telegram：</span><a href=\"https://t.me/FuBT_English\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://t.me/FuBT_English</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Facebook：</span><a href=\"https://www.facebook.com/HKFUBT/\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.facebook.com/HKFUBT/</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">Reddit：</span><a href=\"https://www.reddit.com/user/FUBTGlobal\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.reddit.com/user/FUBTGlobal</span></a></p><p><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px;\">APP下载：</span><a href=\"#/guideOfDownload\" style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212); text-decoration: none;\"><span style=\"font-family: 微软雅黑, &quot;Microsoft YaHei&quot;; font-size: 14px; color: rgb(84, 141, 212);\">https://www.fubt.com/#/guideOfDownload</span></a></p><p style=\"margin: 0px; padding: 0px;\"><br/></p>",
+			"content": "公告内容",
 			"createTime": "2019-09-18T09:57:43.000+0000",
 			"updateTime": "2019-09-18T09:57:43.000+0000",
 			"creator": "FUBT Team",
@@ -253,16 +250,16 @@ data:[币种名称]
     "message": null,
     "data": [
         {
-            "symbol": "usdt_fbt",
+            "symbol": "btc",
             "baseCurrency": "usdt",
-            "quoteCurrency": "fbt",
+            "quoteCurrency": "btc",
             "pricePrecision": 4,
             "countPrescision": 2
         },
         {
-            "symbol": "btc_fbt",
+            "symbol": "btc",
             "baseCurrency": "btc",
-            "quoteCurrency": "fbt",
+            "quoteCurrency": "btc",
             "pricePrecision": 2,
             "countPrescision": 4
         },
@@ -318,7 +315,7 @@ data:[币种名称]
 	"status": "success",
 	"message": null,
 	"data": [{
-		"tradeName": "fucfbt",
+		"tradeName": "ethbtc",
 		"buy": 1.9000,
 		"sell": 2.0000,
 		"high": 1.0000,
@@ -589,12 +586,12 @@ data: [
 	"status": "success",
 	"message": null,
 	"data": [{
-		"coinName": "FUC",
+		"coinName": "ETH",
 		"total": "94892.6882000001",
 		"frozen": "0.0000000000",
 		"financing": "0.0000000000"
 	}, {
-		"coinName": "FBT",
+		"coinName": "BTC",
 		"total": "109466.6865583190",
 		"frozen": "28.5879000000",
 		"financing": "0.0000000000"
@@ -837,7 +834,7 @@ data: [
 		"completePrice": 0.1000000000,
 		"completeAmount": 100.0000000000,
 		"createTime": "2019-08-23T01:32:01.231+0000",
-		"symbol": "fucfbt",
+		"symbol": "ethbtc",
 		"fees": 0.100000000,
 		"version": 1
 	}
@@ -920,7 +917,7 @@ data: [
 		"completePrice": 0.0000000000,
 		"completeAmount": 0.0000000000,
 		"createTime": "2019-08-23T01:32:01.231+0000,
-		"symbol": "fucfbt",
+		"symbol": "ethbtc",
 		"fees": 0.0000000000,
 		"version": 1
 	}]
@@ -1031,7 +1028,7 @@ data: [
 			"completePrice": 0.0000000000,
 			"completeAmount": 0.0000000000,
 			"createTime": "2019-08-23T01:32:01.231+0000",
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"fees": 0.0000000000,
 			"version": 1
 		}]
@@ -1145,7 +1142,7 @@ data: [
 			"completePrice": 2.0,
 			"completeAmount": 1.0,
 			"createTime": "2019-08-27T01:49:54.491+0000",
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"fees": 0.0,
 			"version": 51
 		}, {
@@ -1165,7 +1162,7 @@ data: [
 			"completePrice": 0.0,
 			"completeAmount": 0.0,
 			"createTime": "2019-08-12T09:01:11.092+0000",
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"fees": 0.0,
 			"version": 2
 		}]
@@ -1261,7 +1258,7 @@ data: [
 			"tradeId": 6553977,
 			"buyCoinId": 6544367,
 			"sellCoinId": 4327866,
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"matchType": "MARKET",
 			"price": 2.0,
 			"count": 0.01,
@@ -1275,7 +1272,7 @@ data: [
 			"tradeId": 2345686,
 			"buyCoinId": 1236754,
 			"sellCoinId": 7865431,
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"matchType": "MARKET",
 			"price": 2.0,
 			"count": 0.01,
@@ -1289,7 +1286,7 @@ data: [
 			"tradeId": 1223564,
 			"buyCoinId": 2316754,
 			"sellCoinId": 1234397,
-			"symbol": "fucfbt",
+			"symbol": "ethbtc",
 			"matchType": "MARKET",
 			"price": 2.0,
 			"count": 0.01,
